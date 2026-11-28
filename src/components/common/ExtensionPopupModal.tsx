@@ -199,7 +199,15 @@ export const ExtensionPopupModal: React.FC<ExtensionPopupModalProps> = ({
               type="button"
               onClick={() => {
                 onClose();
-                navigate('/dashboard');
+                const extAPI =
+                  typeof (window as any).chrome !== 'undefined' && (window as any).chrome?.runtime?.id
+                    ? (window as any).chrome
+                    : (window as any).browser;
+                if (extAPI?.tabs?.create && extAPI?.runtime?.getURL) {
+                  extAPI.tabs.create({ url: `${extAPI.runtime.getURL('index.html')}#/dashboard` });
+                } else {
+                  navigate('/dashboard');
+                }
               }}
               className="w-full py-2.5 px-4 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-sky-500/20 transition-all cursor-pointer"
             >

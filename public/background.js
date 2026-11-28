@@ -225,14 +225,29 @@ function startTrackingTab(tab) {
   });
 }
 
+function openAnalyticsDashboardTab() {
+  if (!extensionAPI || !extensionAPI.runtime || !extensionAPI.tabs) return;
+  const baseUrl = extensionAPI.runtime.getURL('index.html');
+  const dashboardUrl = `${baseUrl}#/dashboard`;
+
+  extensionAPI.tabs.create({ url: dashboardUrl });
+}
+
+// Open full analytics dashboard when clicking the browser toolbar extension icon
+if (extensionAPI) {
+  const actionAPI = extensionAPI.action || extensionAPI.browserAction;
+  if (actionAPI && actionAPI.onClicked) {
+    actionAPI.onClicked.addListener(() => {
+      openAnalyticsDashboardTab();
+    });
+  }
+}
+
 // Listen for extension installation or update
 if (extensionAPI && extensionAPI.runtime) {
   extensionAPI.runtime.onInstalled.addListener((details) => {
     if (details.reason === 'install') {
-      const dashboardUrl = extensionAPI.runtime.getURL('index.html');
-      if (extensionAPI.tabs && extensionAPI.tabs.create) {
-        extensionAPI.tabs.create({ url: dashboardUrl });
-      }
+      openAnalyticsDashboardTab();
     }
   });
 }
@@ -249,8 +264,7 @@ if (extensionAPI && extensionAPI.contextMenus) {
 
   extensionAPI.contextMenus.onClicked.addListener((info) => {
     if (info.menuItemId === 'open-browser-time-dashboard') {
-      const dashboardUrl = extensionAPI.runtime.getURL('index.html');
-      extensionAPI.tabs.create({ url: dashboardUrl });
+      openAnalyticsDashboardTab();
     }
   });
 }

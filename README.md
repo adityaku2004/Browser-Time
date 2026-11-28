@@ -129,13 +129,9 @@ Follow these steps to load and test Browser Time as an unpacked extension in Goo
 1. **Browser Time — Productivity & Time Tracking** will now appear in your list of active extensions with version `1.0.0`.
 2. Click the puzzle icon (Extensions menu) in Chrome's top-right toolbar and click the **Pin** 📌 icon next to **Browser Time**.
 
-### Step 5: Test Extension Popup & Dashboard
-* **Extension Action Popup**: Click the **Browser Time** clock icon in the browser toolbar. The compact `360px × 520px` popup will open showing live session tracking, quick pause/play controls, and today's score.
-* **Full-Page Dashboard**: In the popup, click **"Open Full Dashboard"**, or open a new tab and navigate to:
-  ```
-  chrome-extension://<YOUR_EXTENSION_ID>/index.html
-  ```
-  *(Replace `<YOUR_EXTENSION_ID>` with the ID shown on `chrome://extensions`)*.
+### Step 5: Test Full New-Tab Analytics Dashboard
+* **Toolbar Icon Launch**: Click the **Browser Time** icon in Chrome's toolbar. It automatically opens a full new browser tab (`chrome-extension://<YOUR_EXTENSION_ID>/index.html#/dashboard`) displaying your complete analytics dashboard.
+* **Context Menu Launch**: Right-click the extension icon and choose **"Open Browser Time Dashboard"** at any time.
 
 ### Step 6: Debugging & Hot Reloading
 * To inspect the extension popup: Right-click inside the popup window and select **Inspect**.
@@ -170,8 +166,8 @@ npm run build
 
 #### Step 4: Test in Firefox
 1. The **Browser Time** extension icon will appear on Firefox's toolbar.
-2. Click the icon to inspect the extension popup.
-3. Click **"Open Full Dashboard"** or visit `moz-extension://<EXTENSION_UUID>/index.html` to test the full analytics suite.
+2. Click the toolbar icon to open the full analytics dashboard in a new browser tab (`moz-extension://<EXTENSION_UUID>/index.html#/dashboard`).
+3. You can also preview the compact popup view inside the dashboard using the **"Extension Popup"** button in the sidebar.
 
 #### Step 5: Reloading in Firefox
 * When you rebuild (`npm run build`), click the **Reload** button under the extension's entry on `about:debugging#/runtime/this-firefox`.
