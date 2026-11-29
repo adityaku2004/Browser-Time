@@ -126,7 +126,7 @@ Follow these steps to load and test Browser Time as an unpacked extension in Goo
 3. Click **Select Folder** (or **Open**).
 
 ### Step 4: Verify and Pin
-1. **Browser Time — Productivity & Time Tracking** will now appear in your list of active extensions with version `1.0.0`.
+1. **Browser Time — Productivity & Time Tracking** will now appear in your list of active extensions with version `1.1`.
 2. Click the puzzle icon (Extensions menu) in Chrome's top-right toolbar and click the **Pin** 📌 icon next to **Browser Time**.
 
 ### Step 5: Test Full New-Tab Analytics Dashboard
@@ -216,21 +216,21 @@ npx web-ext build --source-dir firefox-dist/ --artifacts-dir web-ext-artifacts/ 
 ```
 This outputs a `.zip` package inside `web-ext-artifacts/`. Rename it to `.xpi` if installing directly:
 ```bash
-cp web-ext-artifacts/browser_time-1.0.0.zip web-ext-artifacts/browser-time-1.0.0.xpi
+cp web-ext-artifacts/browser_time-1.1.zip web-ext-artifacts/browser-time-1.1.xpi
 ```
 
 #### Option 2: Using `zip` (macOS / Linux)
 > **Important**: Run `zip` from **inside** `firefox-dist/` so `manifest.json` sits at the root of the `.xpi` archive.
 ```bash
 cd firefox-dist
-zip -r ../browser-time-1.0.0.xpi .
+zip -r ../browser-time-1.1.xpi .
 cd ..
 ```
 
 #### Option 3: Using PowerShell (Windows)
 ```powershell
 Compress-Archive -Path .\firefox-dist\* -DestinationPath .\browser-time.zip -Force
-Move-Item -Path .\browser-time.zip -Destination .\browser-time-1.0.0.xpi -Force
+Move-Item -Path .\browser-time.zip -Destination .\browser-time-1.1.xpi -Force
 ```
 
 ### Step 3: Sign `.xpi` for Standard Firefox Releases (AMO)
@@ -238,7 +238,7 @@ Move-Item -Path .\browser-time.zip -Destination .\browser-time-1.0.0.xpi -Force
 Standard Firefox releases require add-ons to be signed by Mozilla before permanent installation:
 
 1. **Upload via AMO Developer Hub**:
-   - Zip the contents of `firefox-dist/` (or upload `browser-time-1.0.0.xpi` / `browser_time-1.0.0.zip`) at [addons.mozilla.org/developers](https://addons.mozilla.org/developers/).
+   - Zip the contents of `firefox-dist/` (or upload `browser-time-1.1.xpi` / `browser_time-1.1.zip`) at [addons.mozilla.org/developers](https://addons.mozilla.org/developers/).
    - Submit for **Self-distribution** (unlisted signed `.xpi`) or **On this site** (public listing).
    - Download the signed `.xpi` file once AMO finishes validation.
 2. **Or sign via CLI with `web-ext sign`**:
@@ -258,7 +258,7 @@ Standard Firefox releases require add-ons to be signed by Mozilla before permane
 2. **For an Unsigned `.xpi` (Local testing in Firefox Developer Edition / Nightly / ESR)**:
    - Navigate to `about:config` in the address bar and accept the risk prompt.
    - Search for `xpinstall.signatures.required` and toggle it to **`false`**.
-   - Open `about:addons` → gear icon ⚙️ → **Install Add-on From File...** → select `browser-time-1.0.0.xpi`.
+   - Open `about:addons` → gear icon ⚙️ → **Install Add-on From File...** → select `browser-time-1.1.xpi`.
 3. **Verify Tracking & Window-Close Behavior**:
    - Click the **Browser Time** toolbar icon to inspect live tracking.
    - Switch between tabs and verify active domain tracking updates.
