@@ -86,3 +86,87 @@ export interface TrackingSettings {
 }
 
 export type DateRangeOption = 'today' | 'yesterday' | 'week' | 'month';
+
+export type ReturnTimeframe = 'daily' | 'weekly' | 'monthly' | 'custom';
+
+export type ReturnSortOption = 'time' | 'visits' | 'avgDuration' | 'recent' | 'name';
+
+export interface WebsiteVisit {
+  id: string;
+  domain: string;
+  title: string;
+  startTime: number; // Unix timestamp (ms)
+  endTime: number;   // Unix timestamp (ms)
+  duration: number;  // Duration in seconds
+  category: ProductivityCategory;
+  isActiveTab?: boolean;
+}
+
+export interface TimelineSessionSegment extends WebsiteVisit {
+  segmentStartTime: number; // Clamped to current local day (ms)
+  segmentEndTime: number;   // Clamped to current local day (ms)
+  segmentDuration: number;  // Seconds within this day
+  visitNumber: number;      // 1-indexed visit count on this day
+  continuesFromPrevDay?: boolean;
+  continuesPastMidnight?: boolean;
+}
+
+export interface WebsiteMonthlyStats {
+  domain: string;
+  name: string;
+  category: ProductivityCategory;
+  totalTime: number; // seconds
+  visitCount: number;
+  averageVisitDuration: number; // seconds
+  activeDays: number;
+  longestVisit: number; // seconds
+  shortestVisit: number; // seconds
+  firstVisit: number | null; // timestamp ms
+  lastVisited: number | null; // timestamp ms
+  returnCount: number;
+  avgTimeBetweenVisits: number; // seconds
+  mostFrequentHour: number | null; // 0-23
+  avgVisitsPerWeek: number;
+  prevMonthTotalTime: number;
+  prevMonthVisitCount: number;
+  prevMonthActiveDays: number;
+}
+
+export interface WebsiteDailyStats {
+  domain: string;
+  date: string; // YYYY-MM-DD (local timezone)
+  dayNumber: number; // 1-31
+  dayLabel: string; // e.g. "Jan 01"
+  weekdayLabel: string; // e.g. "Mon"
+  isWeekend: boolean;
+  totalTime: number; // seconds (exact sum of segmentDuration)
+  visitCount: number;
+  averageVisitDuration: number; // seconds
+  firstVisitTime: number | null; // timestamp ms
+  lastVisitTime: number | null; // timestamp ms
+  sessions: TimelineSessionSegment[];
+}
+
+export interface WebsiteOverviewRow {
+  domain: string;
+  name: string;
+  category: ProductivityCategory;
+  totalTime: number;
+  visitCount: number;
+  averageVisitDuration: number;
+  activeDays: number;
+  lastVisited: number | null;
+}
+
+export interface WebsiteComparisonRow {
+  domain: string;
+  name: string;
+  category: ProductivityCategory;
+  totalTime: number;
+  visitCount: number;
+  averageVisitDuration: number;
+  activeDays: number;
+  prevMonthTotalTime: number;
+  deltaPercent: number | null;
+}
+

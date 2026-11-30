@@ -14,6 +14,7 @@ import {
   ChevronRight,
   ShieldCheck,
   ExternalLink,
+  CalendarRange,
 } from 'lucide-react';
 import { useTimeTracking } from '../../hooks/useTimeTracking';
 
@@ -42,6 +43,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     { to: '/websites', label: 'Websites', icon: Box },
     { to: '/tabs', label: 'Tabs', icon: UserCheck },
     { to: '/history', label: 'History', icon: TrendingUp },
+    { to: '/return-analysis', label: 'Return Analysis', icon: CalendarRange },
   ];
 
   return (

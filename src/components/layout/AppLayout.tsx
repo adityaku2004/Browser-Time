@@ -35,7 +35,10 @@ export const AppLayout: React.FC = () => {
   const handlePrevDate = () => setDateOffset((prev) => prev - 1);
   const handleNextDate = () => setDateOffset((prev) => Math.min(0, prev + 1));
 
-  const isDashboard = location.pathname === '/dashboard' || location.pathname === '/';
+  const isSelfHeadered =
+    location.pathname === '/dashboard' ||
+    location.pathname === '/' ||
+    location.pathname === '/return-analysis';
 
   return (
     <div className="min-h-screen bg-[#16181D] text-slate-100 flex">
@@ -62,8 +65,8 @@ export const AppLayout: React.FC = () => {
           collapsed ? 'md:ml-20' : 'md:ml-64'
         }`}
       >
-        {/* On non-dashboard pages, render traditional header */}
-        {!isDashboard ? (
+        {/* On non-self-headered pages, render traditional header */}
+        {!isSelfHeadered ? (
           <Header
             selectedRange={selectedRange}
             onChangeRange={setSelectedRange}
