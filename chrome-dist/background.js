@@ -20,6 +20,8 @@ let activeSession = {
   domain: '',
   title: '',
   startedAt: null,
+  sessionStartMs: null,
+  visitId: '',
 };
 
 function notifyUI(message) {
@@ -92,10 +94,13 @@ function commitElapsedSession(callback) {
     return;
   }
 
-  const elapsedSeconds = Math.max(0, Math.floor((Date.now() - activeSession.startedAt) / 1000));
+  const nowMs = Date.now();
+  const elapsedSeconds = Math.max(0, Math.floor((nowMs - activeSession.startedAt) / 1000));
   const domain = activeSession.domain;
   const title = activeSession.title || domain;
-  activeSession.startedAt = Date.now();
+  const sessionStartMs = activeSession.sessionStartMs || activeSession.startedAt;
+  const visitId = activeSession.visitId || `visit-${sessionStartMs}-${domain}`;
+  activeSession.startedAt = nowMs;
 
   if (elapsedSeconds <= 0 || !extensionAPI || !extensionAPI.storage || !extensionAPI.storage.local) {
     if (callback) callback();
@@ -106,6 +111,7 @@ function commitElapsedSession(callback) {
     const data = result && result[STORAGE_KEY] ? result[STORAGE_KEY] : {};
     const websites = Array.isArray(data.websites) ? data.websites : [];
     const timeline = Array.isArray(data.timeline) ? data.timeline : [];
+    const visitHistory = Array.isArray(data.visitHistory) ? data.visitHistory : [];
     const settings = data.settings || {};
 
     if (settings.enableTracking === false || data.isTrackingActive === false) {
@@ -122,7 +128,7 @@ function commitElapsedSession(callback) {
     let site = websites.find((w) => w.domain && w.domain.toLowerCase() === domain.toLowerCase());
     if (!site) {
       site = {
-        id: `site-${Date.now()}`,
+        id: `site-${nowMs}`,
         domain,
         name: domain.split('.')[0].toUpperCase(),
         timeSpent: 0,
@@ -138,11 +144,34 @@ function commitElapsedSession(callback) {
     if (!site.excluded) {
       site.timeSpent += elapsedSeconds;
       site.timeSpentWeek += elapsedSeconds;
+
+      // Persist or extend real WebsiteVisit record for Website Return Analysis
+      const totalVisitDuration = Math.max(1, Math.round((nowMs - sessionStartMs) / 1000));
+      const existingVisitIdx = visitHistory.findIndex((v) => v && v.id === visitId);
+      const visitRecord = {
+        id: visitId,
+        domain,
+        title,
+        startTime: sessionStartMs,
+        endTime: nowMs,
+        duration: totalVisitDuration,
+        category: site.category,
+        isActiveTab: true,
+      };
+
+      if (existingVisitIdx >= 0) {
+        visitHistory[existingVisitIdx] = visitRecord;
+      } else {
+        visitHistory.push(visitRecord);
+        if (visitHistory.length > 5000) {
+          visitHistory.splice(0, visitHistory.length - 5000);
+        }
+      }
     }
 
     if (elapsedSeconds >= 5) {
       timeline.unshift({
-        id: `tl-${Date.now()}`,
+        id: `tl-${nowMs}`,
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         domain,
         name: domain.split('.')[0].toUpperCase(),
@@ -159,7 +188,8 @@ function commitElapsedSession(callback) {
           ...data,
           websites,
           timeline,
-          lastStoppedAt: Date.now(),
+          visitHistory,
+          lastStoppedAt: nowMs,
         },
       },
       () => {
@@ -181,6 +211,8 @@ function stopTrackingImmediately(reason) {
       domain: '',
       title: '',
       startedAt: null,
+      sessionStartMs: null,
+      visitId: '',
     };
 
     notifyUI({
@@ -211,12 +243,15 @@ function startTrackingTab(tab) {
   }
 
   commitElapsedSession(() => {
+    const nowMs = Date.now();
     activeSession = {
       windowId: typeof tab.windowId === 'number' ? tab.windowId : null,
       tabId: typeof tab.id === 'number' ? tab.id : null,
       domain,
       title: tab.title || domain,
-      startedAt: Date.now(),
+      startedAt: nowMs,
+      sessionStartMs: nowMs,
+      visitId: `visit-${nowMs}-${domain}`,
     };
 
     if (extensionAPI && extensionAPI.alarms && extensionAPI.alarms.create) {

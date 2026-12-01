@@ -3,13 +3,13 @@ import {
   ReturnSortOption,
   ReturnTimeframe,
   TimelineSessionSegment,
+  WebsiteActivity,
   WebsiteComparisonRow,
   WebsiteDailyStats,
   WebsiteMonthlyStats,
   WebsiteOverviewRow,
   WebsiteVisit,
 } from '../types';
-import { RETURN_ANALYSIS_SITES } from '../data/websiteReturnMockData';
 
 // Visit-session rule: switches back to the same domain within 5 minutes
 // are merged into the same visit rather than inflating return counts.
@@ -27,23 +27,37 @@ export function getDaysInMonth(year: number, month: number): number {
   return new Date(year, month + 1, 0).getDate();
 }
 
+const KNOWN_SITE_NAMES: Record<string, string> = {
+  'github.com': 'GitHub',
+  'youtube.com': 'YouTube',
+  'stackoverflow.com': 'Stack Overflow',
+  'x.com': 'X (Twitter)',
+  'docs.google.com': 'Google Docs',
+  'mail.google.com': 'Gmail',
+};
+
 export function getSiteDisplayName(domain: string): string {
-  const found = RETURN_ANALYSIS_SITES.find(
-    (s) => s.domain.toLowerCase() === domain.toLowerCase()
-  );
-  if (found) return found.name;
-  const base = domain.replace(/^www\./, '').split('.')[0];
-  return base.charAt(0).toUpperCase() + base.slice(1);
+  if (!domain) return '';
+  const clean = domain.toLowerCase().replace(/^www\./, '');
+  if (KNOWN_SITE_NAMES[clean]) return KNOWN_SITE_NAMES[clean];
+  const base = clean.split('.')[0];
+  return base ? base.charAt(0).toUpperCase() + base.slice(1) : clean;
 }
 
 export function getSiteAccentColor(domain: string, category: ProductivityCategory): string {
-  const found = RETURN_ANALYSIS_SITES.find(
-    (s) => s.domain.toLowerCase() === domain.toLowerCase()
-  );
-  if (found) return found.accentColor;
-  if (category === 'productive') return '#10b981';
-  if (category === 'distracting') return '#f43f5e';
-  return '#f59e0b';
+  const productivePalette = ['#38bdf8', '#4eecd3', '#34d399', '#10b981', '#60a5fa'];
+  const distractingPalette = ['#f43f5e', '#fb7185', '#e11d48'];
+  const neutralPalette = ['#f59e0b', '#fbbf24', '#a78bfa'];
+
+  let hash = 0;
+  for (let i = 0; i < domain.length; i++) {
+    hash = (hash * 31 + domain.charCodeAt(i)) | 0;
+  }
+  const idx = Math.abs(hash);
+
+  if (category === 'productive') return productivePalette[idx % productivePalette.length];
+  if (category === 'distracting') return distractingPalette[idx % distractingPalette.length];
+  return neutralPalette[idx % neutralPalette.length];
 }
 
 export function formatHourLabel(hour: number): string {
@@ -283,11 +297,11 @@ export function getWebsiteOverviewList(
   categoryFilter: 'all' | ProductivityCategory | string,
   customCategories: Record<string, string>,
   searchQuery: string,
-  sortBy: ReturnSortOption
+  sortBy: ReturnSortOption,
+  trackedWebsites: WebsiteActivity[] = []
 ): WebsiteOverviewRow[] {
   const segments = filterSegmentsInBounds(mergedVisits, bounds);
 
-  // Include all known tracked domains so zero-activity sites remain visible for empty state inspection
   const rowsMap = new Map<
     string,
     {
@@ -301,10 +315,12 @@ export function getWebsiteOverviewList(
     }
   >();
 
-  for (const site of RETURN_ANALYSIS_SITES) {
-    rowsMap.set(site.domain, {
-      domain: site.domain,
-      name: site.name,
+  for (const site of trackedWebsites) {
+    if (site.excluded) continue;
+    const cleanDomain = site.domain.toLowerCase();
+    rowsMap.set(cleanDomain, {
+      domain: cleanDomain,
+      name: getSiteDisplayName(cleanDomain),
       category: site.category,
       totalTime: 0,
       visitIds: new Set(),
@@ -438,9 +454,10 @@ export function getWebsiteMonthlyStats(
   domain: string,
   year: number,
   month: number,
-  rangeBounds?: RangeBounds
+  rangeBounds?: RangeBounds,
+  trackedWebsites: WebsiteActivity[] = []
 ): WebsiteMonthlyStats {
-  const siteMeta = RETURN_ANALYSIS_SITES.find(
+  const siteMeta = trackedWebsites.find(
     (s) => s.domain.toLowerCase() === domain.toLowerCase()
   );
   const domainVisits = mergedVisits.filter(
@@ -522,7 +539,7 @@ export function getWebsiteMonthlyStats(
 
   return {
     domain,
-    name: siteMeta?.name || getSiteDisplayName(domain),
+    name: getSiteDisplayName(domain),
     category: siteMeta?.category || currentSegments[0]?.category || 'neutral',
     totalTime,
     visitCount,
@@ -628,10 +645,18 @@ export function getMultiWebsiteComparison(
   domains: string[],
   year: number,
   month: number,
-  rangeBounds?: RangeBounds
+  rangeBounds?: RangeBounds,
+  trackedWebsites: WebsiteActivity[] = []
 ): WebsiteComparisonRow[] {
   return domains.map((domain) => {
-    const stats = getWebsiteMonthlyStats(mergedVisits, domain, year, month, rangeBounds);
+    const stats = getWebsiteMonthlyStats(
+      mergedVisits,
+      domain,
+      year,
+      month,
+      rangeBounds,
+      trackedWebsites
+    );
     const deltaPercent =
       stats.prevMonthTotalTime > 0
         ? Math.round(

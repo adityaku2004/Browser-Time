@@ -5,10 +5,7 @@ import {
   TimelineSessionSegment,
   WebsiteDailyStats,
 } from '../types';
-import {
-  RETURN_ANALYSIS_SITES,
-  generateRealisticMonthlyVisits,
-} from '../data/websiteReturnMockData';
+import { useTimeTracking } from '../hooks/useTimeTracking';
 import {
   getMonthlyUsageStatistics,
   getMultiWebsiteComparison,
@@ -27,9 +24,14 @@ import { MonthlyUsageStatsCharts } from '../components/returnAnalysis/MonthlyUsa
 import { ReturnFrequencySection } from '../components/returnAnalysis/ReturnFrequencySection';
 import { MultiWebsiteComparison } from '../components/returnAnalysis/MultiWebsiteComparison';
 import { VisitDetailModal } from '../components/returnAnalysis/VisitDetailModal';
-import { Calendar, ChevronLeft, ChevronRight, Repeat } from 'lucide-react';
+import { Calendar, ChevronLeft, ChevronRight, Globe, Repeat } from 'lucide-react';
 
 export const ReturnAnalysis: React.FC = () => {
+  const service = useTimeTracking();
+  const trackedWebsites = service.getWebsites();
+  const rawVisitHistory = service.getVisitHistory();
+  const customCategories = service.getCustomCategoryTags();
+
   const now = useMemo(() => new Date(), []);
   const [viewYear, setViewYear] = useState(now.getFullYear());
   const [viewMonth, setViewMonth] = useState(now.getMonth());
@@ -46,30 +48,18 @@ export const ReturnAnalysis: React.FC = () => {
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
   const [sortBy, setSortBy] = useState<ReturnSortOption>('time');
 
-  const [customCategories, setCustomCategories] = useState<Record<string, string>>({
-    'github.com': 'Engineering',
-    'figma.com': 'Design',
-    'linear.app': 'Engineering',
-  });
-
-  const [selectedDomain, setSelectedDomain] = useState<string>('github.com');
-  const [compareDomains, setCompareDomains] = useState<string[]>([
-    'github.com',
-    'youtube.com',
-    'figma.com',
-    'reddit.com',
-  ]);
+  const [selectedDomain, setSelectedDomain] = useState<string>('');
+  const [customCompareDomains, setCustomCompareDomains] = useState<string[] | null>(null);
 
   // Modal inspection state
   const [modalDay, setModalDay] = useState<WebsiteDailyStats | null>(null);
   const [modalSession, setModalSession] = useState<TimelineSessionSegment | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  // Build normalized & merged visits once (5-min session-merge rule applied)
+  // Normalize & merge real persisted visit history (5-min session-merge rule applied)
   const mergedVisits = useMemo(() => {
-    const raw = generateRealisticMonthlyVisits();
-    return normalizeAndMergeVisits(raw);
-  }, []);
+    return normalizeAndMergeVisits(rawVisitHistory);
+  }, [rawVisitHistory]);
 
   const availableCustomTags = useMemo(() => {
     const set = new Set<string>();
@@ -92,7 +82,7 @@ export const ReturnAnalysis: React.FC = () => {
     );
   }, [timeframe, viewYear, viewMonth, focusedDateKey, customStart, customEnd]);
 
-  // 1. Overview table rows (respects timeframe, category/custom filter, search, sort)
+  // 1. Overview table rows from real tracked websites & visits
   const overviewList = useMemo(() => {
     return getWebsiteOverviewList(
       mergedVisits,
@@ -100,34 +90,46 @@ export const ReturnAnalysis: React.FC = () => {
       categoryFilter,
       customCategories,
       searchQuery,
-      sortBy
+      sortBy,
+      trackedWebsites
     );
-  }, [mergedVisits, rangeBounds, categoryFilter, customCategories, searchQuery, sortBy]);
+  }, [
+    mergedVisits,
+    rangeBounds,
+    categoryFilter,
+    customCategories,
+    searchQuery,
+    sortBy,
+    trackedWebsites,
+  ]);
 
-  // Keep selected domain synchronized if category filter excludes it (unless user manually picked one in list)
+  // Keep selected domain synchronized with available real tracked domains
   const effectiveSelectedDomain = useMemo(() => {
-    if (overviewList.some((w) => w.domain === selectedDomain)) {
+    if (selectedDomain && overviewList.some((w) => w.domain === selectedDomain)) {
       return selectedDomain;
     }
     if (overviewList.length > 0) {
       return overviewList[0].domain;
     }
-    return selectedDomain;
+    return '';
   }, [overviewList, selectedDomain]);
 
   // 2. Individual website KPI stats for active range
   const siteStats = useMemo(() => {
+    if (!effectiveSelectedDomain) return null;
     return getWebsiteMonthlyStats(
       mergedVisits,
       effectiveSelectedDomain,
       viewYear,
       viewMonth,
-      rangeBounds
+      rangeBounds,
+      trackedWebsites
     );
-  }, [mergedVisits, effectiveSelectedDomain, viewYear, viewMonth, rangeBounds]);
+  }, [mergedVisits, effectiveSelectedDomain, viewYear, viewMonth, rangeBounds, trackedWebsites]);
 
   // 3. Full month daily breakdown for heatmap & timeline
   const monthlyDailyStats = useMemo(() => {
+    if (!effectiveSelectedDomain) return [];
     return getWebsiteMonthlyDailyStats(
       mergedVisits,
       effectiveSelectedDomain,
@@ -136,7 +138,7 @@ export const ReturnAnalysis: React.FC = () => {
     );
   }, [mergedVisits, effectiveSelectedDomain, viewYear, viewMonth]);
 
-  // 4. Filter daily stats by timeframe bounds so timeline, charts, and frequency dynamically reflect Daily/Weekly/Custom selection
+  // 4. Filter daily stats by timeframe bounds so timeline, charts, and frequency reflect Daily/Weekly/Custom selection
   const scopedDailyStats = useMemo(() => {
     if (timeframe === 'monthly') return monthlyDailyStats;
     const startKey = toLocalDateKey(rangeBounds.startMs);
@@ -152,7 +154,7 @@ export const ReturnAnalysis: React.FC = () => {
     return getMonthlyUsageStatistics(scopedDailyStats);
   }, [scopedDailyStats]);
 
-  // 6. Multi-website comparison (respects active category/custom filter when filtering available list)
+  // 6. Multi-website comparison using real websites only
   const allSitesInFilter = useMemo(() => {
     return getWebsiteOverviewList(
       mergedVisits,
@@ -160,15 +162,22 @@ export const ReturnAnalysis: React.FC = () => {
       categoryFilter,
       customCategories,
       '',
-      'time'
+      'time',
+      trackedWebsites
     );
-  }, [mergedVisits, rangeBounds, categoryFilter, customCategories]);
+  }, [mergedVisits, rangeBounds, categoryFilter, customCategories, trackedWebsites]);
+
+  const compareDomains = useMemo(() => {
+    if (customCompareDomains !== null) {
+      return customCompareDomains;
+    }
+    return allSitesInFilter.slice(0, 4).map((s) => s.domain);
+  }, [customCompareDomains, allSitesInFilter]);
 
   const activeCompareDomains = useMemo(() => {
-    if (categoryFilter === 'all') return compareDomains;
     const allowed = new Set(allSitesInFilter.map((s) => s.domain));
     return compareDomains.filter((d) => allowed.has(d));
-  }, [categoryFilter, compareDomains, allSitesInFilter]);
+  }, [compareDomains, allSitesInFilter]);
 
   const comparisonRows = useMemo(() => {
     return getMultiWebsiteComparison(
@@ -176,9 +185,10 @@ export const ReturnAnalysis: React.FC = () => {
       activeCompareDomains,
       viewYear,
       viewMonth,
-      rangeBounds
+      rangeBounds,
+      trackedWebsites
     );
-  }, [mergedVisits, activeCompareDomains, viewYear, viewMonth, rangeBounds]);
+  }, [mergedVisits, activeCompareDomains, viewYear, viewMonth, rangeBounds, trackedWebsites]);
 
   const monthLabel = useMemo(() => {
     return new Date(viewYear, viewMonth, 1).toLocaleDateString('en-US', {
@@ -213,21 +223,14 @@ export const ReturnAnalysis: React.FC = () => {
   };
 
   const handleToggleCompareDomain = (domain: string) => {
-    setCompareDomains((prev) =>
-      prev.includes(domain) ? prev.filter((d) => d !== domain) : [...prev, domain]
+    const base = customCompareDomains !== null ? customCompareDomains : compareDomains;
+    setCustomCompareDomains(
+      base.includes(domain) ? base.filter((d) => d !== domain) : [...base, domain]
     );
   };
 
   const handleAssignCustomTag = (domain: string, tag: string) => {
-    setCustomCategories((prev) => {
-      const next = { ...prev };
-      if (!tag) {
-        delete next[domain];
-      } else {
-        next[domain] = tag;
-      }
-      return next;
-    });
+    service.setCustomCategoryTag(domain, tag);
   };
 
   const handleSelectDay = (day: WebsiteDailyStats) => {
@@ -244,6 +247,8 @@ export const ReturnAnalysis: React.FC = () => {
     setIsModalOpen(true);
   };
 
+  const activeTrackedCount = trackedWebsites.filter((w) => !w.excluded).length;
+
   return (
     <div className="space-y-6 pb-10">
       {/* Page Header + Timeframe & Month Controls */}
@@ -258,7 +263,8 @@ export const ReturnAnalysis: React.FC = () => {
             </h1>
           </div>
           <p className="text-xs text-slate-400 mt-1">
-            Deep inspection of revisit habits, 24-hour session timelines, monthly calendar heatmaps, and cross-site comparisons across {RETURN_ANALYSIS_SITES.length} tracked domains.
+            Inspect revisit habits, 24-hour session timelines, monthly calendar heatmaps, and cross-site comparisons across{' '}
+            {activeTrackedCount} tracked {activeTrackedCount === 1 ? 'domain' : 'domains'}.
           </p>
         </div>
 
@@ -353,7 +359,7 @@ export const ReturnAnalysis: React.FC = () => {
         websites={overviewList}
         selectedDomain={effectiveSelectedDomain}
         onSelectDomain={setSelectedDomain}
-        compareDomains={compareDomains}
+        compareDomains={activeCompareDomains}
         onToggleCompareDomain={handleToggleCompareDomain}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
@@ -365,53 +371,65 @@ export const ReturnAnalysis: React.FC = () => {
         onSortChange={setSortBy}
       />
 
-      {/* 2. Individual Website Analytics KPI Header */}
-      <WebsiteDetailHeader
-        stats={siteStats}
-        monthLabel={monthLabel}
-        customTag={customCategories[effectiveSelectedDomain]}
-        onAssignCustomTag={handleAssignCustomTag}
-      />
+      {effectiveSelectedDomain && siteStats ? (
+        <>
+          {/* 2. Individual Website Analytics KPI Header */}
+          <WebsiteDetailHeader
+            stats={siteStats}
+            monthLabel={monthLabel}
+            customTag={customCategories[effectiveSelectedDomain]}
+            onAssignCustomTag={handleAssignCustomTag}
+          />
 
-      {/* 3. Monthly Website Activity Heatmap */}
-      <MonthlyWebsiteHeatmap
-        domain={effectiveSelectedDomain}
-        year={viewYear}
-        month={viewMonth}
-        dailyStats={monthlyDailyStats}
-        selectedDateKey={focusedDateKey}
-        onSelectDay={handleSelectDay}
-        onPrevMonth={handlePrevMonth}
-        onCurrentMonth={handleCurrentMonth}
-        onNextMonth={handleNextMonth}
-        canGoNextMonth={canGoNextMonth}
-      />
+          {/* 3. Monthly Website Activity Heatmap */}
+          <MonthlyWebsiteHeatmap
+            domain={effectiveSelectedDomain}
+            year={viewYear}
+            month={viewMonth}
+            dailyStats={monthlyDailyStats}
+            selectedDateKey={focusedDateKey}
+            onSelectDay={handleSelectDay}
+            onPrevMonth={handlePrevMonth}
+            onCurrentMonth={handleCurrentMonth}
+            onNextMonth={handleNextMonth}
+            canGoNextMonth={canGoNextMonth}
+          />
 
-      {/* 4. Monthly Usage Timeline (24-Hour Daily Rows) */}
-      <MonthlyUsageTimeline
-        domain={effectiveSelectedDomain}
-        year={viewYear}
-        month={viewMonth}
-        dailyStats={scopedDailyStats}
-        selectedDateKey={focusedDateKey}
-        onSelectSession={handleSelectSession}
-        onSelectDay={handleSelectDay}
-      />
+          {/* 4. Monthly Usage Timeline (24-Hour Daily Rows) */}
+          <MonthlyUsageTimeline
+            domain={effectiveSelectedDomain}
+            year={viewYear}
+            month={viewMonth}
+            dailyStats={scopedDailyStats}
+            selectedDateKey={focusedDateKey}
+            onSelectSession={handleSelectSession}
+            onSelectDay={handleSelectDay}
+          />
 
-      {/* 5. Monthly Website Usage Statistics Charts */}
-      <MonthlyUsageStatsCharts bundle={chartBundle} domain={effectiveSelectedDomain} />
+          {/* 5. Monthly Website Usage Statistics Charts */}
+          <MonthlyUsageStatsCharts bundle={chartBundle} domain={effectiveSelectedDomain} />
 
-      {/* 6. Website Return Frequency */}
-      <ReturnFrequencySection stats={siteStats} dailyStats={scopedDailyStats} />
+          {/* 6. Website Return Frequency */}
+          <ReturnFrequencySection stats={siteStats} dailyStats={scopedDailyStats} />
 
-      {/* 7. All Websites Monthly Comparison */}
-      <MultiWebsiteComparison
-        availableSites={allSitesInFilter}
-        selectedDomains={activeCompareDomains}
-        onToggleDomain={handleToggleCompareDomain}
-        comparisonRows={comparisonRows}
-        onInspectDomain={setSelectedDomain}
-      />
+          {/* 7. All Websites Monthly Comparison */}
+          <MultiWebsiteComparison
+            availableSites={allSitesInFilter}
+            selectedDomains={activeCompareDomains}
+            onToggleDomain={handleToggleCompareDomain}
+            comparisonRows={comparisonRows}
+            onInspectDomain={setSelectedDomain}
+          />
+        </>
+      ) : (
+        <div className="rounded-2xl bg-slate-900/60 backdrop-blur-xl border border-slate-800/80 p-10 text-center">
+          <Globe className="w-10 h-10 text-slate-600 mx-auto mb-3" />
+          <h3 className="text-base font-bold text-white">No Website Visits Recorded Yet</h3>
+          <p className="text-xs text-slate-400 max-w-md mx-auto mt-1.5">
+            Browse websites in active browser tabs to automatically record visit sessions, build your 24-hour return timeline, and populate monthly calendar heatmaps.
+          </p>
+        </div>
+      )}
 
       {/* Session / Day Drilldown Modal */}
       <VisitDetailModal

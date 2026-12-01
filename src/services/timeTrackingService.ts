@@ -8,6 +8,7 @@ import {
   ProductivityInsight,
   TrackingSettings,
   ProductivityCategory,
+  WebsiteVisit,
 } from '../types';
 import {
   initialWebsites,
@@ -28,6 +29,8 @@ class TimeTrackingService {
   private hourlyActivity: HourlyActivity[] = [...initialHourlyActivity];
   private tabs: TabActivity[] = [...initialTabs];
   private timeline: TimelineItem[] = [...initialTimeline];
+  private visitHistory: WebsiteVisit[] = [];
+  private customCategoryTags: Record<string, string> = {};
   private settings: TrackingSettings = { ...initialSettings };
 
   // Live session state
@@ -38,6 +41,8 @@ class TimeTrackingService {
   private currentWindowId: number | null = null;
   private currentTabId: number | null = null;
   private currentSessionSeconds: number = 0;
+  private currentSessionStartMs: number | null = null;
+  private currentVisitId: string = '';
   private timerInterval: any = null;
   private listeners: Set<() => void> = new Set();
 
@@ -81,6 +86,10 @@ class TimeTrackingService {
           }
           if (Array.isArray(parsed.tabs)) this.tabs = parsed.tabs;
           if (Array.isArray(parsed.timeline)) this.timeline = parsed.timeline;
+          if (Array.isArray(parsed.visitHistory)) this.visitHistory = parsed.visitHistory;
+          if (parsed.customCategoryTags && typeof parsed.customCategoryTags === 'object') {
+            this.customCategoryTags = parsed.customCategoryTags;
+          }
           if (parsed.settings) this.settings = { ...this.settings, ...parsed.settings };
           if (typeof parsed.manuallyPaused === 'boolean') {
             this.manuallyPaused = parsed.manuallyPaused;
@@ -110,6 +119,12 @@ class TimeTrackingService {
           if (Array.isArray(stored.timeline) && stored.timeline.length > 0) {
             this.timeline = stored.timeline;
           }
+          if (Array.isArray(stored.visitHistory) && stored.visitHistory.length > 0) {
+            this.visitHistory = stored.visitHistory;
+          }
+          if (stored.customCategoryTags && typeof stored.customCategoryTags === 'object') {
+            this.customCategoryTags = stored.customCategoryTags;
+          }
           if (stored.settings) {
             this.settings = { ...this.settings, ...stored.settings };
           }
@@ -129,6 +144,8 @@ class TimeTrackingService {
       hourlyActivity: this.hourlyActivity,
       tabs: this.tabs,
       timeline: this.timeline,
+      visitHistory: this.visitHistory,
+      customCategoryTags: this.customCategoryTags,
       settings: this.settings,
       isTrackingActive: this.isTrackingActive,
       manuallyPaused: this.manuallyPaused,
@@ -153,6 +170,39 @@ class TimeTrackingService {
   }
 
   private flushCurrentSession() {
+    const site = this.currentDomain
+      ? this.websites.find((w) => w.domain.toLowerCase() === this.currentDomain.toLowerCase())
+      : undefined;
+
+    if (this.currentDomain && this.currentSessionSeconds >= 1 && !site?.excluded) {
+      const nowMs = Date.now();
+      const cat = this.classifyDomain(this.currentDomain);
+      const startMs =
+        this.currentSessionStartMs || nowMs - this.currentSessionSeconds * 1000;
+      const visitId = this.currentVisitId || `visit-${startMs}-${this.currentDomain}`;
+
+      const visitRecord: WebsiteVisit = {
+        id: visitId,
+        domain: this.currentDomain,
+        title: this.currentTabTitle || this.currentDomain,
+        startTime: startMs,
+        endTime: Math.max(nowMs, startMs + 1000),
+        duration: Math.max(1, this.currentSessionSeconds),
+        category: cat,
+        isActiveTab: true,
+      };
+
+      const existingIdx = this.visitHistory.findIndex((v) => v.id === visitId);
+      if (existingIdx >= 0) {
+        this.visitHistory[existingIdx] = visitRecord;
+      } else {
+        this.visitHistory.push(visitRecord);
+        if (this.visitHistory.length > 5000) {
+          this.visitHistory.splice(0, this.visitHistory.length - 5000);
+        }
+      }
+    }
+
     if (this.currentDomain && this.currentSessionSeconds >= 5) {
       const now = new Date();
       const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -186,6 +236,8 @@ class TimeTrackingService {
     this.currentWindowId = null;
     this.currentTabId = null;
     this.currentSessionSeconds = 0;
+    this.currentSessionStartMs = null;
+    this.currentVisitId = '';
 
     if (reason === 'window_unload' || reason === 'all_windows_closed') {
       this.isTrackingActive = false;
@@ -396,9 +448,12 @@ class TimeTrackingService {
       if (this.currentDomain !== domain) {
         this.flushCurrentSession();
 
+        const nowMs = Date.now();
         this.currentDomain = domain;
         this.currentTabTitle = title || domain;
         this.currentSessionSeconds = 0;
+        this.currentSessionStartMs = nowMs;
+        this.currentVisitId = `visit-${nowMs}-${domain}`;
 
         // Ensure domain is tracked in websites list
         let site = this.websites.find((w) => w.domain.toLowerCase() === domain.toLowerCase());
@@ -514,6 +569,10 @@ class TimeTrackingService {
 
     this.timeline = this.timeline.map((item) =>
       item.domain.toLowerCase() === domain.toLowerCase() ? { ...item, category } : item
+    );
+
+    this.visitHistory = this.visitHistory.map((visit) =>
+      visit.domain.toLowerCase() === domain.toLowerCase() ? { ...visit, category } : visit
     );
 
     this.recalculateSummaryMetrics();
@@ -680,6 +739,61 @@ class TimeTrackingService {
     return [...this.timeline];
   }
 
+  // --- Website Return Analysis (Real Visit Sessions & Custom Tags) ---
+  public getVisitHistory(): WebsiteVisit[] {
+    const excludedSet = new Set(
+      this.websites.filter((w) => w.excluded).map((w) => w.domain.toLowerCase())
+    );
+    const visits = this.visitHistory.filter(
+      (v) => v && v.domain && !excludedSet.has(v.domain.toLowerCase())
+    );
+
+    if (
+      this.isTrackingActive &&
+      this.currentDomain &&
+      this.currentSessionStartMs &&
+      this.currentSessionSeconds > 0 &&
+      !excludedSet.has(this.currentDomain.toLowerCase())
+    ) {
+      const liveId =
+        this.currentVisitId || `visit-${this.currentSessionStartMs}-${this.currentDomain}`;
+      const liveVisit: WebsiteVisit = {
+        id: liveId,
+        domain: this.currentDomain,
+        title: this.currentTabTitle || this.currentDomain,
+        startTime: this.currentSessionStartMs,
+        endTime: Math.max(Date.now(), this.currentSessionStartMs + 1000),
+        duration: this.currentSessionSeconds,
+        category: this.classifyDomain(this.currentDomain),
+        isActiveTab: true,
+      };
+      const idx = visits.findIndex((v) => v.id === liveId);
+      if (idx >= 0) {
+        visits[idx] = liveVisit;
+      } else {
+        visits.push(liveVisit);
+      }
+    }
+
+    return visits;
+  }
+
+  public getCustomCategoryTags(): Record<string, string> {
+    return { ...this.customCategoryTags };
+  }
+
+  public setCustomCategoryTag(domain: string, tag: string) {
+    const cleanDomain = domain.toLowerCase();
+    const cleanTag = tag.trim();
+    if (!cleanTag) {
+      delete this.customCategoryTags[cleanDomain];
+    } else {
+      this.customCategoryTags[cleanDomain] = cleanTag;
+    }
+    this.notifyListeners();
+    this.persistData();
+  }
+
   // --- Score Factors & Insights (Dynamically computed from real stats) ---
   public getScoreFactors(): ScoreFactor[] {
     const summary = this.getDailySummary();
@@ -825,9 +939,12 @@ class TimeTrackingService {
   public clearBrowsingStats() {
     this.websites = [];
     this.timeline = [];
+    this.visitHistory = [];
     this.tabs = [];
     this.currentDomain = '';
     this.currentSessionSeconds = 0;
+    this.currentSessionStartMs = null;
+    this.currentVisitId = '';
     this.hourlyActivity = this.hourlyActivity.map((h) => ({
       ...h,
       productiveMinutes: 0,
