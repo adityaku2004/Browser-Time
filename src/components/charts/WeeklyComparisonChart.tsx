@@ -89,13 +89,13 @@ export const WeeklyComparisonChart: React.FC = () => {
       <div className="w-full h-64">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={comparisonData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" vertical={false} />
             <XAxis
               dataKey="day"
               stroke="#64748b"
               fontSize={11}
               tickLine={false}
-              axisLine={{ stroke: '#334155' }}
+              axisLine={{ stroke: 'var(--chart-axis)' }}
             />
             <YAxis
               stroke="#64748b"
@@ -106,7 +106,7 @@ export const WeeklyComparisonChart: React.FC = () => {
             />
             <Tooltip content={<CustomTooltip />} />
             <Bar dataKey="thisWeek" fill="#38bdf8" radius={[4, 4, 0, 0]} maxBarSize={28} />
-            <Bar dataKey="lastWeek" fill="#334155" radius={[4, 4, 0, 0]} maxBarSize={28} />
+            <Bar dataKey="lastWeek" fill="var(--chart-axis)" radius={[4, 4, 0, 0]} maxBarSize={28} />
           </BarChart>
         </ResponsiveContainer>
       </div>

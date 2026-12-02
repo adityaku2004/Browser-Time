@@ -95,13 +95,14 @@ export const MultiWebsiteComparison: React.FC<MultiWebsiteComparisonProps> = ({
           <div className="h-60 rounded-xl bg-slate-950/40 border border-slate-800/60 p-4">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" vertical={false} />
                 <XAxis dataKey="name" stroke="#94a3b8" fontSize={11} tickLine={false} />
                 <YAxis stroke="#64748b" fontSize={10} tickLine={false} unit="h" width={36} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#0f172a',
-                    borderColor: '#334155',
+                    backgroundColor: 'var(--chart-tooltip-bg)',
+                    borderColor: 'var(--chart-tooltip-border)',
+                    color: 'var(--chart-tooltip-text)',
                     borderRadius: '10px',
                     fontSize: '12px',
                   }}

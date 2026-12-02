@@ -128,19 +128,19 @@ export const HourlyActivityChart: React.FC<HourlyActivityChartProps> = ({ data }
               </linearGradient>
             </defs>
 
-            <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" vertical={false} />
             <XAxis
               dataKey="label"
               stroke="#64748b"
               tickLine={false}
-              axisLine={{ stroke: '#1e293b' }}
+              axisLine={{ stroke: 'var(--chart-grid)' }}
               tick={{ fontSize: 11 }}
               interval={2}
             />
             <YAxis
               stroke="#64748b"
               tickLine={false}
-              axisLine={{ stroke: '#1e293b' }}
+              axisLine={{ stroke: 'var(--chart-grid)' }}
               tick={{ fontSize: 11 }}
               unit="m"
             />

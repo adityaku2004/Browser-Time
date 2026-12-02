@@ -14,7 +14,7 @@ export const ProductivityScoreCard: React.FC<ProductivityScoreCardProps> = ({
   // Determine score status and colors
   let statusText = 'Ready';
   let statusColor = 'text-slate-400';
-  let strokeColor = '#334155';
+  let strokeColor = 'var(--score-ring-muted)';
 
   if (score >= 85) {
     statusText = 'Excellent Productivity';
@@ -67,7 +67,7 @@ export const ProductivityScoreCard: React.FC<ProductivityScoreCardProps> = ({
               cx="65"
               cy="65"
               r={radius}
-              stroke="#1e293b"
+              stroke="var(--score-ring-track)"
               strokeWidth="10"
               fill="transparent"
               strokeDasharray={arcLength}

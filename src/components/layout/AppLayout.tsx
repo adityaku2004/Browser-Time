@@ -6,7 +6,8 @@ import { TrackingStatusModal } from '../common/TrackingStatusModal';
 import { ExtensionPopupModal } from '../common/ExtensionPopupModal';
 import { PrivacyModal } from '../common/PrivacyModal';
 import { DateRangeOption } from '../../types';
-import { Menu } from 'lucide-react';
+import { Menu, Sun, Moon } from 'lucide-react';
+import { useTimeTracking } from '../../hooks/useTimeTracking';
 
 export const AppLayout: React.FC = () => {
   const [collapsed, setCollapsed] = useState(false);
@@ -14,6 +15,8 @@ export const AppLayout: React.FC = () => {
   const [selectedRange, setSelectedRange] = useState<DateRangeOption>('today');
   const [dateOffset, setDateOffset] = useState(0);
   const location = useLocation();
+  const service = useTimeTracking();
+  const isDarkMode = service.getSettings().darkMode;
 
   // Modals
   const [isTrackingModalOpen, setIsTrackingModalOpen] = useState(false);
@@ -89,13 +92,24 @@ export const AppLayout: React.FC = () => {
               <Menu className="w-5 h-5" />
             </button>
             <span className="font-bold text-sm text-white">Browser Time</span>
-            <button
-              type="button"
-              onClick={() => setIsPopupModalOpen(true)}
-              className="px-2.5 py-1 rounded-full bg-[#1E2026] border border-[#2B2F3A] text-xs text-[#4EECD3]"
-            >
-              Popup
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => service.updateSettings({ darkMode: !isDarkMode })}
+                className="p-1.5 rounded-full bg-[#1E2026] border border-[#2B2F3A] text-slate-300"
+                title={isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+                aria-label={isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              >
+                {isDarkMode ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-sky-400" />}
+              </button>
+              <button
+                type="button"
+                onClick={() => setIsPopupModalOpen(true)}
+                className="px-2.5 py-1 rounded-full bg-[#1E2026] border border-[#2B2F3A] text-xs text-[#4EECD3]"
+              >
+                Popup
+              </button>
+            </div>
           </div>
         )}
 

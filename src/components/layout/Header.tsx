@@ -1,6 +1,7 @@
 import React from 'react';
-import { ChevronLeft, ChevronRight, Sparkles, Shield, Menu, MonitorSmartphone } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Sparkles, Shield, Menu, MonitorSmartphone, Sun, Moon } from 'lucide-react';
 import { DateRangeOption } from '../../types';
+import { useTimeTracking } from '../../hooks/useTimeTracking';
 
 interface HeaderProps {
   selectedRange: DateRangeOption;
@@ -24,6 +25,9 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenPrivacyModal,
   onToggleMobileSidebar,
 }) => {
+  const service = useTimeTracking();
+  const isDarkMode = service.getSettings().darkMode;
+
   // Contextual greeting based on hour
   const hour = new Date().getHours();
   const greeting =
@@ -110,6 +114,16 @@ export const Header: React.FC<HeaderProps> = ({
 
           {/* Quick buttons */}
           <div className="hidden sm:flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => service.updateSettings({ darkMode: !isDarkMode })}
+              className="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-white transition-colors cursor-pointer"
+              title={isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              aria-label={isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            >
+              {isDarkMode ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-sky-400" />}
+            </button>
+
             <button
               type="button"
               onClick={onOpenPopupModal}

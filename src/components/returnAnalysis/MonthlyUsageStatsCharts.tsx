@@ -107,13 +107,14 @@ export const MonthlyUsageStatsCharts: React.FC<MonthlyUsageStatsChartsProps> = (
                     <stop offset="95%" stopColor="#38bdf8" stopOpacity={0.02} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" vertical={false} />
                 <XAxis dataKey="dayLabel" stroke="#64748b" fontSize={10} tickLine={false} />
                 <YAxis stroke="#64748b" fontSize={10} tickLine={false} unit="m" width={38} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#0f172a',
-                    borderColor: '#334155',
+                    backgroundColor: 'var(--chart-tooltip-bg)',
+                    borderColor: 'var(--chart-tooltip-border)',
+                    color: 'var(--chart-tooltip-text)',
                     borderRadius: '10px',
                     fontSize: '12px',
                   }}
@@ -141,13 +142,14 @@ export const MonthlyUsageStatsCharts: React.FC<MonthlyUsageStatsChartsProps> = (
           <div className="h-52">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={dailySeries}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" vertical={false} />
                 <XAxis dataKey="dayLabel" stroke="#64748b" fontSize={10} tickLine={false} />
                 <YAxis stroke="#64748b" fontSize={10} tickLine={false} allowDecimals={false} width={30} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#0f172a',
-                    borderColor: '#334155',
+                    backgroundColor: 'var(--chart-tooltip-bg)',
+                    borderColor: 'var(--chart-tooltip-border)',
+                    color: 'var(--chart-tooltip-text)',
                     borderRadius: '10px',
                     fontSize: '12px',
                   }}
@@ -169,13 +171,14 @@ export const MonthlyUsageStatsCharts: React.FC<MonthlyUsageStatsChartsProps> = (
           <div className="h-52">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={dailySeries}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" vertical={false} />
                 <XAxis dataKey="dayLabel" stroke="#64748b" fontSize={10} tickLine={false} />
                 <YAxis stroke="#64748b" fontSize={10} tickLine={false} unit="m" width={38} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#0f172a',
-                    borderColor: '#334155',
+                    backgroundColor: 'var(--chart-tooltip-bg)',
+                    borderColor: 'var(--chart-tooltip-border)',
+                    color: 'var(--chart-tooltip-text)',
                     borderRadius: '10px',
                     fontSize: '12px',
                   }}
@@ -204,13 +207,14 @@ export const MonthlyUsageStatsCharts: React.FC<MonthlyUsageStatsChartsProps> = (
           <div className="h-52">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={weeklyComparison}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" vertical={false} />
                 <XAxis dataKey="weekLabel" stroke="#64748b" fontSize={11} tickLine={false} />
                 <YAxis stroke="#64748b" fontSize={10} tickLine={false} unit="m" width={40} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#0f172a',
-                    borderColor: '#334155',
+                    backgroundColor: 'var(--chart-tooltip-bg)',
+                    borderColor: 'var(--chart-tooltip-border)',
+                    color: 'var(--chart-tooltip-text)',
                     borderRadius: '10px',
                     fontSize: '12px',
                   }}

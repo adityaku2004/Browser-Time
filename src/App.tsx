@@ -1,6 +1,7 @@
-import { Suspense, lazy } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import { HashRouter, Routes, Route, Navigate } from './router/HashRouter';
 import { AppLayout } from './components/layout/AppLayout';
+import { useTimeTracking } from './hooks/useTimeTracking';
 
 const Dashboard = lazy(() => import('./pages/Dashboard').then((m) => ({ default: m.Dashboard })));
 const Today = lazy(() => import('./pages/Today').then((m) => ({ default: m.Today })));
@@ -18,6 +19,15 @@ const RouteFallback = () => (
 );
 
 export default function App() {
+  const service = useTimeTracking();
+  const isDarkMode = service.getSettings().darkMode;
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle('theme-light', !isDarkMode);
+    root.style.colorScheme = isDarkMode ? 'dark' : 'light';
+  }, [isDarkMode]);
+
   return (
     <HashRouter>
       <Suspense fallback={<RouteFallback />}>

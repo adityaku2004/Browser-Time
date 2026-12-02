@@ -118,13 +118,14 @@ export const ReturnFrequencySection: React.FC<ReturnFrequencySectionProps> = ({
         <div className="h-44">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={freqSeries}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" vertical={false} />
               <XAxis dataKey="dayLabel" stroke="#64748b" fontSize={10} tickLine={false} />
               <YAxis stroke="#64748b" fontSize={10} tickLine={false} allowDecimals={false} width={28} />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: '#0f172a',
-                  borderColor: '#334155',
+                  backgroundColor: 'var(--chart-tooltip-bg)',
+                  borderColor: 'var(--chart-tooltip-border)',
+                  color: 'var(--chart-tooltip-text)',
                   borderRadius: '10px',
                   fontSize: '12px',
                 }}

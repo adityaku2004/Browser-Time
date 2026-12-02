@@ -1,11 +1,41 @@
 @import "tailwindcss";
 
+:root {
+  --chart-tooltip-bg: #0f172a;
+  --chart-tooltip-border: #334155;
+  --chart-tooltip-text: #f8fafc;
+  --chart-grid: #1e293b;
+  --chart-axis: #334155;
+  --chart-empty: #1e293b;
+  --donut-track: #23262F;
+  --score-ring-track: #1e293b;
+  --score-ring-muted: #334155;
+}
+
+html.theme-light {
+  --chart-tooltip-bg: #ffffff;
+  --chart-tooltip-border: #cbd5e1;
+  --chart-tooltip-text: #0f172a;
+  --chart-grid: #e2e8f0;
+  --chart-axis: #cbd5e1;
+  --chart-empty: #e2e8f0;
+  --donut-track: #e2e8f0;
+  --score-ring-track: #e2e8f0;
+  --score-ring-muted: #94a3b8;
+}
+
 @layer base {
   body {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     background-color: #07090e;
     color: #e2e8f0;
     overflow-x: hidden;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  html.theme-light body {
+    background-color: #f1f5f9;
+    color: #0f172a;
   }
 }
 
@@ -23,4 +53,255 @@
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #475569;
+}
+
+html.theme-light ::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+html.theme-light ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+}
+html.theme-light ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* =========================================================================
+   Comprehensive Light Mode Overrides (activated via html.theme-light)
+   ========================================================================= */
+
+/* Main canvases */
+html.theme-light .bg-\[\#16181D\],
+html.theme-light .bg-\[\#0f1115\],
+html.theme-light .bg-\[\#111318\] {
+  background-color: #f1f5f9;
+}
+
+html.theme-light .bg-\[\#16181D\]\/90 {
+  background-color: rgba(255, 255, 255, 0.96);
+}
+
+/* Cards & Elevated Panels */
+html.theme-light .bg-\[\#1A1C23\],
+html.theme-light .bg-\[\#1a1c23\],
+html.theme-light .bg-\[\#1B1E25\],
+html.theme-light .bg-\[\#1E2026\],
+html.theme-light .bg-\[\#181B22\],
+html.theme-light .bg-\[\#131418\],
+html.theme-light .bg-slate-900,
+html.theme-light .bg-slate-900\/90,
+html.theme-light .bg-slate-900\/80,
+html.theme-light .bg-slate-900\/70,
+html.theme-light .bg-slate-900\/60 {
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+html.theme-light .bg-gradient-to-r.from-slate-900\/90,
+html.theme-light .bg-gradient-to-br.from-slate-900\/90 {
+  background-image: linear-gradient(135deg, #ffffff 0%, #f8fafc 60%, #f1f5f9 100%);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+
+/* Recessed / Input / Sub-panel surfaces */
+html.theme-light .bg-slate-950,
+html.theme-light .bg-slate-950\/95,
+html.theme-light .bg-slate-950\/80,
+html.theme-light .bg-slate-950\/70,
+html.theme-light .bg-slate-950\/60,
+html.theme-light .bg-slate-950\/55,
+html.theme-light .bg-slate-950\/50,
+html.theme-light .bg-slate-950\/40,
+html.theme-light .bg-\[\#161920\],
+html.theme-light .bg-\[\#1b222c\] {
+  background-color: #f8fafc;
+}
+
+/* Secondary / Interactive Pills / Badges / Track rows */
+html.theme-light .bg-\[\#23262F\],
+html.theme-light .bg-\[\#252830\],
+html.theme-light .bg-\[\#2A2E39\],
+html.theme-light .bg-\[\#2B2F3A\],
+html.theme-light .bg-slate-800,
+html.theme-light .bg-slate-800\/90,
+html.theme-light .bg-slate-800\/80,
+html.theme-light .bg-slate-800\/70,
+html.theme-light .bg-slate-800\/60,
+html.theme-light .bg-slate-800\/40,
+html.theme-light .bg-slate-800\/30,
+html.theme-light .bg-slate-700 {
+  background-color: #e2e8f0;
+}
+
+html.theme-light .bg-\[\#23262F\]\/80,
+html.theme-light .bg-\[\#23262F\]\/40,
+html.theme-light .bg-\[\#1D2028\] {
+  background-color: #e2e8f0;
+}
+
+/* Hover States */
+html.theme-light .hover\:bg-\[\#23262F\]:hover,
+html.theme-light .hover\:bg-\[\#23262F\]\/80:hover,
+html.theme-light .hover\:bg-\[\#23262F\]\/40:hover,
+html.theme-light .hover\:bg-\[\#252830\]:hover,
+html.theme-light .hover\:bg-\[\#1E2026\]:hover,
+html.theme-light .hover\:bg-slate-900:hover,
+html.theme-light .hover\:bg-slate-900\/60:hover,
+html.theme-light .hover\:bg-slate-800:hover,
+html.theme-light .hover\:bg-slate-800\/40:hover,
+html.theme-light .hover\:bg-slate-800\/35:hover,
+html.theme-light .hover\:bg-slate-700:hover {
+  background-color: #eef2f7;
+}
+
+/* Borders & Dividers */
+html.theme-light .border-\[\#2B2F3A\],
+html.theme-light .border-\[\#2B2F3A\]\/80,
+html.theme-light .border-\[\#2B2F3A\]\/60,
+html.theme-light .border-\[\#23262F\],
+html.theme-light .border-\[\#2A2E39\],
+html.theme-light .border-slate-800,
+html.theme-light .border-slate-800\/90,
+html.theme-light .border-slate-800\/80,
+html.theme-light .border-slate-800\/70,
+html.theme-light .border-slate-800\/60,
+html.theme-light .border-slate-700,
+html.theme-light .border-slate-700\/80,
+html.theme-light .border-slate-700\/70,
+html.theme-light .border-slate-700\/60,
+html.theme-light .border-slate-700\/50,
+html.theme-light .border-slate-700\/40,
+html.theme-light .border-slate-700\/30,
+html.theme-light .border-slate-950 {
+  border-color: #dbe2ec;
+}
+
+html.theme-light .divide-slate-800\/50 > :not(:last-child),
+html.theme-light .divide-slate-800\/60 > :not(:last-child) {
+  border-color: #e2e8f0;
+}
+
+/* Typography Hierarchy */
+html.theme-light .text-white {
+  color: #0f172a;
+}
+
+/* Keep crisp white text inside solid saturated accent controls */
+html.theme-light .bg-rose-500 .text-white,
+html.theme-light .bg-rose-500.text-white,
+html.theme-light .bg-emerald-500 .text-white,
+html.theme-light .bg-emerald-500.text-white,
+html.theme-light .bg-emerald-600 .text-white,
+html.theme-light .bg-emerald-600.text-white,
+html.theme-light .bg-sky-600 .text-white,
+html.theme-light .bg-sky-600.text-white {
+  color: #ffffff;
+}
+
+html.theme-light .text-slate-100 {
+  color: #0f172a;
+}
+html.theme-light .text-slate-200 {
+  color: #1e293b;
+}
+html.theme-light .text-slate-300 {
+  color: #334155;
+}
+html.theme-light .text-slate-400 {
+  color: #475569;
+}
+html.theme-light .text-slate-500 {
+  color: #64748b;
+}
+html.theme-light .text-slate-600 {
+  color: #64748b;
+}
+
+html.theme-light .hover\:text-white:hover {
+  color: #0f172a;
+}
+html.theme-light .hover\:text-slate-200:hover {
+  color: #1e293b;
+}
+html.theme-light .hover\:text-slate-300:hover {
+  color: #334155;
+}
+
+/* Deepen bright neon accent text for crisp readability on light surfaces */
+html.theme-light .text-\[\#4EECD3\],
+html.theme-light .text-\[\#38E1C2\],
+html.theme-light .hover\:text-\[\#4EECD3\]:hover {
+  color: #0d9488;
+}
+
+html.theme-light .text-sky-300,
+html.theme-light .text-sky-400 {
+  color: #0284c7;
+}
+
+html.theme-light .text-emerald-300,
+html.theme-light .text-emerald-400 {
+  color: #059669;
+}
+
+html.theme-light .text-amber-300,
+html.theme-light .text-amber-400 {
+  color: #d97706;
+}
+
+html.theme-light .text-rose-300,
+html.theme-light .text-rose-400 {
+  color: #e11d48;
+}
+
+/* Keep dark ink inside vibrant mint KPI card and active nav badges */
+html.theme-light .bg-\[\#4EECD3\] {
+  background-color: #2dd4bf;
+}
+html.theme-light .bg-\[\#4EECD3\] .text-\[\#0c2420\],
+html.theme-light .bg-\[\#4EECD3\].text-\[\#0c2420\] {
+  color: #062823;
+}
+html.theme-light .bg-\[\#0c2420\].text-\[\#4EECD3\] {
+  background-color: #062823;
+  color: #4eecd3;
+}
+
+/* Heatmap intensity steps in Light Mode */
+html.theme-light .bg-sky-950\/70,
+html.theme-light .bg-sky-950\/80 {
+  background-color: #bae6fd;
+  border-color: #7dd3fc;
+  color: #0369a1;
+}
+html.theme-light .bg-sky-800\/80,
+html.theme-light .bg-sky-800\/90 {
+  background-color: #7dd3fc;
+  border-color: #38bdf8;
+  color: #0c4a6e;
+}
+html.theme-light .bg-emerald-300\/25 {
+  background-color: #d1fae5;
+  border-color: #a7f3d0;
+  color: #065f46;
+}
+html.theme-light .bg-emerald-400\/45 {
+  background-color: #a7f3d0;
+  border-color: #6ee7b7;
+  color: #064e3b;
+}
+html.theme-light .bg-emerald-400\/75 {
+  background-color: #6ee7b7;
+  border-color: #34d399;
+  color: #022c22;
+}
+
+/* Ring offsets in light mode */
+html.theme-light .ring-offset-slate-950 {
+  --tw-ring-offset-color: #f8fafc;
+}
+
+/* Native date/select controls match light mode */
+html.theme-light select option {
+  background-color: #ffffff;
+  color: #0f172a;
 }

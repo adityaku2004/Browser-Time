@@ -26,7 +26,7 @@ export const ProductivityDonut: React.FC<ProductivityDonutProps> = ({
         { name: 'Neutral', value: neutralSeconds, percent: neutPct, color: '#f59e0b' },
         { name: 'Distracting', value: distractingSeconds, percent: distPct, color: '#f43f5e' },
       ].filter((d) => d.value > 0)
-    : [{ name: 'No Activity', value: 1, percent: 0, color: '#1e293b' }];
+    : [{ name: 'No Activity', value: 1, percent: 0, color: 'var(--chart-empty)' }];
 
   const CustomTooltip = ({ active, payload }: any) => {
     if (hasData && active && payload && payload.length) {

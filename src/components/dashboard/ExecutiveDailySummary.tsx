@@ -89,7 +89,7 @@ export const ExecutiveDailySummary: React.FC<ExecutiveDailySummaryProps> = ({
               cy="95"
               r={r}
               fill="none"
-              stroke="#23262F"
+              stroke="var(--donut-track)"
               strokeWidth="20"
             />
 

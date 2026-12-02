@@ -15,6 +15,8 @@ import {
   ShieldCheck,
   ExternalLink,
   CalendarRange,
+  Sun,
+  Moon,
 } from 'lucide-react';
 import { useTimeTracking } from '../../hooks/useTimeTracking';
 
@@ -34,7 +36,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onOpenPrivacyModal,
 }) => {
   const service = useTimeTracking();
-  const status = service.getTrackingStatus();
+  const isDarkMode = service.getSettings().darkMode;
 
   const navItems = [
     { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -139,14 +141,23 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </div>
       </div>
 
-      {/* Bottom Icons & User Profile Avatar (matching screenshot) */}
+      {/* Bottom Icons & Theme Toggle */}
       <div className="p-3 border-t border-[#23262F] space-y-2">
-        {/* Help & Settings Bar */}
         <div className={`flex items-center ${collapsed ? 'flex-col gap-2' : 'justify-around'} py-1`}>
           <button
             type="button"
+            onClick={() => service.updateSettings({ darkMode: !isDarkMode })}
+            className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-[#23262F] transition-colors cursor-pointer"
+            title={isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            aria-label={isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+          >
+            {isDarkMode ? <Sun className="w-5 h-5 text-amber-400" /> : <Moon className="w-5 h-5 text-sky-400" />}
+          </button>
+
+          <button
+            type="button"
             onClick={onOpenPrivacyModal}
-            className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-[#23262F] transition-colors"
+            className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-[#23262F] transition-colors cursor-pointer"
             title="Privacy & Data Transparency"
           >
             <HelpCircle className="w-5 h-5" />

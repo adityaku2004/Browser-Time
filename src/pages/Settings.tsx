@@ -479,16 +479,43 @@ export const Settings: React.FC = () => {
           </div>
 
           <div className="space-y-4">
-            <div className="flex items-center justify-between p-4 rounded-xl bg-slate-950/40 border border-slate-800/60">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-slate-950/40 border border-slate-800/60">
               <div>
-                <div className="text-xs font-semibold text-white">Dark Mode (Default)</div>
+                <div className="text-xs font-semibold text-white">Color Theme</div>
                 <div className="text-[11px] text-slate-400 mt-0.5">
-                  High-contrast deep charcoal and near-black canvas engineered for eye safety.
+                  Switch between clean daylight Light Mode and high-contrast Dark Mode.
                 </div>
               </div>
-              <span className="text-xs font-mono font-bold text-sky-400 bg-sky-500/10 px-3 py-1 rounded-lg border border-sky-500/30">
-                Always Active
-              </span>
+              <div className="flex items-center rounded-xl bg-slate-900 border border-slate-800 p-1 text-xs">
+                <button
+                  type="button"
+                  onClick={() => {
+                    service.updateSettings({ darkMode: false });
+                    showFeedback('Switched to Light Mode');
+                  }}
+                  className={`px-3 py-1.5 rounded-lg font-semibold transition-colors cursor-pointer ${
+                    !settings.darkMode
+                      ? 'bg-sky-500 text-slate-950 font-bold'
+                      : 'text-slate-400 hover:text-white'
+                  }`}
+                >
+                  Light
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    service.updateSettings({ darkMode: true });
+                    showFeedback('Switched to Dark Mode');
+                  }}
+                  className={`px-3 py-1.5 rounded-lg font-semibold transition-colors cursor-pointer ${
+                    settings.darkMode
+                      ? 'bg-sky-500 text-slate-950 font-bold'
+                      : 'text-slate-400 hover:text-white'
+                  }`}
+                >
+                  Dark
+                </button>
+              </div>
             </div>
 
             <div className="flex items-center justify-between p-4 rounded-xl bg-slate-950/40 border border-slate-800/60">
