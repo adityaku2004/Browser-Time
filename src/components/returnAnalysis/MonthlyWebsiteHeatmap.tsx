@@ -175,32 +175,51 @@ export const MonthlyWebsiteHeatmap: React.FC<MonthlyWebsiteHeatmapProps> = ({
 
       {/* Hover Inspection Strip + Color Legend */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-3 border-t border-slate-800/80">
-        {/* Live Tooltip Info Bar */}
+        {/* Live Tooltip / Selected Day Summary Bar */}
         <div className="min-h-[38px] flex flex-wrap items-center gap-x-4 gap-y-1 px-3 py-2 rounded-xl bg-slate-950/70 border border-slate-800/80 text-xs flex-1">
-          {hoveredDay ? (
-            <>
-              <span className="font-bold text-white">{hoveredDay.dayLabel} ({hoveredDay.weekdayLabel})</span>
-              <span className="text-slate-300">
-                Total: <strong className="font-mono text-emerald-400">{formatDuration(hoveredDay.totalTime)}</strong>
-              </span>
-              <span className="text-slate-300">
-                Visits: <strong className="font-mono text-white">{hoveredDay.visitCount}</strong>
-              </span>
-              <span className="text-slate-300">
-                Avg: <strong className="font-mono text-sky-300">{formatDuration(hoveredDay.averageVisitDuration)}</strong>
-              </span>
-              <span className="text-slate-400 font-mono text-[11px]">
-                First: {hoveredDay.firstVisitTime ? formatTimeOfDay(hoveredDay.firstVisitTime) : '—'}
-              </span>
-              <span className="text-slate-400 font-mono text-[11px]">
-                Last: {hoveredDay.lastVisitTime ? formatTimeOfDay(hoveredDay.lastVisitTime) : '—'}
-              </span>
-            </>
-          ) : (
-            <span className="text-slate-500">
-              Hover over any calendar cell to view Date, Total time, Visits, Avg duration, First &amp; Last visit times.
-            </span>
-          )}
+          {(() => {
+            const inspectedDay =
+              hoveredDay ||
+              (selectedDateKey ? dailyStats.find((d) => d.date === selectedDateKey) || null : null);
+            if (!inspectedDay) {
+              return (
+                <span className="text-slate-500">
+                  Hover or click any calendar day to view Date, Total time, Visits, Avg duration, First &amp; Last visit times.
+                </span>
+              );
+            }
+            return (
+              <>
+                <span className="font-bold text-white">
+                  {hoveredDay ? '' : 'Selected: '}
+                  {inspectedDay.dayLabel} ({inspectedDay.weekdayLabel})
+                </span>
+                <span className="text-slate-300">
+                  Total:{' '}
+                  <strong className="font-mono text-emerald-400">
+                    {formatDuration(inspectedDay.totalTime)}
+                  </strong>
+                </span>
+                <span className="text-slate-300">
+                  Visits: <strong className="font-mono text-white">{inspectedDay.visitCount}</strong>
+                </span>
+                <span className="text-slate-300">
+                  Avg:{' '}
+                  <strong className="font-mono text-sky-300">
+                    {formatDuration(inspectedDay.averageVisitDuration)}
+                  </strong>
+                </span>
+                <span className="text-slate-400 font-mono text-[11px]">
+                  First:{' '}
+                  {inspectedDay.firstVisitTime ? formatTimeOfDay(inspectedDay.firstVisitTime) : '—'}
+                </span>
+                <span className="text-slate-400 font-mono text-[11px]">
+                  Last:{' '}
+                  {inspectedDay.lastVisitTime ? formatTimeOfDay(inspectedDay.lastVisitTime) : '—'}
+                </span>
+              </>
+            );
+          })()}
         </div>
 
         {/* 5-level Legend */}

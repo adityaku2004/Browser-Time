@@ -75,6 +75,40 @@ export const VisitDetailModal: React.FC<VisitDetailModalProps> = ({
 
         {/* Body */}
         <div className="p-5 overflow-y-auto space-y-5">
+          {/* Day Summary Strip */}
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs">
+            <div className="p-3 rounded-xl bg-slate-900/70 border border-slate-800">
+              <div className="text-slate-400 text-[11px]">Total Time</div>
+              <div className="font-mono font-bold text-emerald-400 text-sm mt-0.5">
+                {formatDuration(day.totalTime)}
+              </div>
+            </div>
+            <div className="p-3 rounded-xl bg-slate-900/70 border border-slate-800">
+              <div className="text-slate-400 text-[11px]">Visits</div>
+              <div className="font-mono font-bold text-white text-sm mt-0.5">
+                {day.visitCount}
+              </div>
+            </div>
+            <div className="p-3 rounded-xl bg-slate-900/70 border border-slate-800">
+              <div className="text-slate-400 text-[11px]">Avg Visit</div>
+              <div className="font-mono font-bold text-sky-400 text-sm mt-0.5">
+                {formatDuration(day.averageVisitDuration)}
+              </div>
+            </div>
+            <div className="p-3 rounded-xl bg-slate-900/70 border border-slate-800">
+              <div className="text-slate-400 text-[11px]">First Visit</div>
+              <div className="font-mono font-semibold text-white text-sm mt-0.5">
+                {day.firstVisitTime ? formatTimeOfDay(day.firstVisitTime) : '—'}
+              </div>
+            </div>
+            <div className="p-3 rounded-xl bg-slate-900/70 border border-slate-800 col-span-2 sm:col-span-1">
+              <div className="text-slate-400 text-[11px]">Last Visit</div>
+              <div className="font-mono font-semibold text-white text-sm mt-0.5">
+                {day.lastVisitTime ? formatTimeOfDay(day.lastVisitTime) : '—'}
+              </div>
+            </div>
+          </div>
+
           {/* Active Session Detail Card */}
           {selectedSession && (
             <div className="rounded-xl bg-slate-900/80 border border-sky-500/35 p-4 space-y-3">
