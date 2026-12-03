@@ -23,16 +23,42 @@ export const AppLayout: React.FC = () => {
   const [isPopupModalOpen, setIsPopupModalOpen] = useState(false);
   const [isPrivacyModalOpen, setIsPrivacyModalOpen] = useState(false);
 
-  // Derive date label
+  // Derive dynamic date label from actual current local date
   const getDateLabel = () => {
+    const now = new Date();
+
     if (selectedRange === 'today') {
-      if (dateOffset === 0) return 'Today, May 22';
-      if (dateOffset === -1) return 'Yesterday, May 21';
-      return `${Math.abs(dateOffset)} days ago`;
+      const target = new Date(now.getFullYear(), now.getMonth(), now.getDate() + dateOffset);
+      const shortDate = target.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      if (dateOffset === 0) return `Today, ${shortDate}`;
+      if (dateOffset === -1) return `Yesterday, ${shortDate}`;
+      return target.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
     }
-    if (selectedRange === 'yesterday') return 'Yesterday, May 21';
-    if (selectedRange === 'week') return 'Week 21, 2025';
-    return 'May 2025';
+
+    if (selectedRange === 'yesterday') {
+      const target = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1 + dateOffset);
+      const shortDate = target.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      if (dateOffset === 0) return `Yesterday, ${shortDate}`;
+      return target.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+    }
+
+    if (selectedRange === 'week') {
+      const target = new Date(now.getFullYear(), now.getMonth(), now.getDate() + dateOffset * 7);
+      const utcDate = new Date(Date.UTC(target.getFullYear(), target.getMonth(), target.getDate()));
+      const dayNum = utcDate.getUTCDay() || 7;
+      utcDate.setUTCDate(utcDate.getUTCDate() + 4 - dayNum);
+      const yearStart = new Date(Date.UTC(utcDate.getUTCFullYear(), 0, 1));
+      const weekNo = Math.ceil((((utcDate.getTime() - yearStart.getTime()) / 86400000) + 1) / 7);
+      return `Week ${weekNo}, ${utcDate.getUTCFullYear()}`;
+    }
+
+    const targetMonth = new Date(now.getFullYear(), now.getMonth() + dateOffset, 1);
+    return targetMonth.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+  };
+
+  const handleChangeRange = (range: DateRangeOption) => {
+    setSelectedRange(range);
+    setDateOffset(0);
   };
 
   const handlePrevDate = () => setDateOffset((prev) => prev - 1);
@@ -72,7 +98,7 @@ export const AppLayout: React.FC = () => {
         {!isSelfHeadered ? (
           <Header
             selectedRange={selectedRange}
-            onChangeRange={setSelectedRange}
+            onChangeRange={handleChangeRange}
             onPrevDate={handlePrevDate}
             onNextDate={handleNextDate}
             dateLabel={getDateLabel()}
