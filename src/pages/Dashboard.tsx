@@ -7,6 +7,7 @@ import { ExecutiveDateHeader, ExecutiveRange } from '../components/dashboard/Exe
 import { ExecutiveKpiCards } from '../components/dashboard/ExecutiveKpiCards';
 import { ExecutiveTimeline } from '../components/dashboard/ExecutiveTimeline';
 import { ExecutiveBreakdownGrid } from '../components/dashboard/ExecutiveBreakdownGrid';
+import { WeeklyTrendsChart } from '../components/dashboard/WeeklyTrendsChart';
 
 // Original analytics components preserved
 import { StatCard } from '../components/common/StatCard';
@@ -66,7 +67,10 @@ export const Dashboard: React.FC = () => {
       {/* 5. Row 3: Three-Column Breakdown Grid (Categories, Apps & Websites, Projects) */}
       <ExecutiveBreakdownGrid />
 
-      {/* 6. Section Divider: Deep Analytics & 12-Week Browsing History (Preserving All Previous Contents) */}
+      {/* 6. Weekly Trends (7-Day Productivity Score Line Chart) */}
+      <WeeklyTrendsChart history={history} />
+
+      {/* 7. Section Divider: Deep Analytics & 12-Week Browsing History (Preserving All Previous Contents) */}
       <div className="pt-6 border-t border-[#2B2F3A]/80">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
           <div className="flex items-center gap-2.5">
