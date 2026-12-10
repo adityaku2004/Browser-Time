@@ -37,7 +37,7 @@ export const Settings: React.FC = () => {
   const handleExportData = () => {
     const exportPayload = {
       exportDate: new Date().toISOString(),
-      version: '1.1',
+      version: '1.2',
       settings,
       websites,
       history: service.getDailyHistory(),
