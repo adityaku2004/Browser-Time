@@ -67,7 +67,8 @@ export const AppLayout: React.FC = () => {
   const isSelfHeadered =
     location.pathname === '/dashboard' ||
     location.pathname === '/' ||
-    location.pathname === '/return-analysis';
+    location.pathname === '/return-analysis' ||
+    location.pathname === '/calendar';
 
   return (
     <div className="min-h-screen bg-[#16181D] text-slate-100 flex">

@@ -10,6 +10,7 @@ const Tabs = lazy(() => import('./pages/Tabs').then((m) => ({ default: m.Tabs })
 const Productivity = lazy(() => import('./pages/Productivity').then((m) => ({ default: m.Productivity })));
 const History = lazy(() => import('./pages/History').then((m) => ({ default: m.History })));
 const ReturnAnalysis = lazy(() => import('./pages/ReturnAnalysis').then((m) => ({ default: m.ReturnAnalysis })));
+const WebsiteCalendar = lazy(() => import('./pages/WebsiteCalendar').then((m) => ({ default: m.WebsiteCalendar })));
 const Settings = lazy(() => import('./pages/Settings').then((m) => ({ default: m.Settings })));
 
 const RouteFallback = () => (
@@ -41,6 +42,7 @@ export default function App() {
             <Route path="productivity" element={<Productivity />} />
             <Route path="history" element={<History />} />
             <Route path="return-analysis" element={<ReturnAnalysis />} />
+            <Route path="calendar" element={<WebsiteCalendar />} />
             <Route path="settings" element={<Settings />} />
             <Route path="*" element={<Navigate to="/dashboard" replace />} />
           </Route>

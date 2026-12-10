@@ -15,6 +15,7 @@ import {
   ShieldCheck,
   ExternalLink,
   CalendarRange,
+  CalendarDays,
   Sun,
   Moon,
 } from 'lucide-react';
@@ -46,6 +47,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     { to: '/tabs', label: 'Tabs', icon: UserCheck },
     { to: '/history', label: 'History', icon: TrendingUp },
     { to: '/return-analysis', label: 'Return Analysis', icon: CalendarRange },
+    { to: '/calendar', label: 'Website Calendar', icon: CalendarDays },
   ];
 
   return (

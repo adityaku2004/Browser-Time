@@ -170,3 +170,135 @@ export interface WebsiteComparisonRow {
   deltaPercent: number | null;
 }
 
+// --- Website Visit Calendar & Browsing Replay Types ---
+
+export type CalendarViewMode = 'month' | 'week' | 'day';
+
+export type CalendarDisplayTab = 'calendar' | 'heatmap' | 'compare' | 'patterns';
+
+export type CalendarHeatmapMetric =
+  | 'totalTime'
+  | 'productiveTime'
+  | 'distractingTime'
+  | 'visits'
+  | 'websites';
+
+export type CalendarWebsiteSortOption =
+  | 'time'
+  | 'visits'
+  | 'avgDuration'
+  | 'firstVisit'
+  | 'lastVisit'
+  | 'name';
+
+export interface BrowsingSession {
+  id: string;
+  domain: string;
+  websiteName: string;
+  pageTitle: string;
+  startTime: number; // Unix timestamp ms (clamped to local day)
+  endTime: number;   // Unix timestamp ms (clamped to local day)
+  duration: number;  // Seconds in this day
+  category: ProductivityCategory;
+  customTag?: string;
+  visitNumber: number; // Visit # on this day
+  previousDomain: string | null;
+  nextDomain: string | null;
+}
+
+export interface DailyWebsiteStats {
+  domain: string;
+  websiteName: string;
+  category: ProductivityCategory;
+  customTag?: string;
+  totalTime: number; // seconds
+  visitCount: number;
+  averageVisitDuration: number; // seconds
+  longestVisit: number; // seconds
+  firstVisitTime: number | null;
+  lastVisitTime: number | null;
+  sessions: BrowsingSession[];
+}
+
+export interface DailyBrowsingSummary {
+  date: string; // YYYY-MM-DD local
+  dayNumber: number;
+  totalActiveTime: number; // seconds (overlap-safe sum)
+  productiveTime: number;
+  neutralTime: number;
+  distractingTime: number;
+  customCategoryTime: number;
+  websitesVisited: number;
+  totalVisits: number;
+  contextSwitches: number;
+  firstActivityTime: number | null;
+  lastActivityTime: number | null;
+  longestSession: BrowsingSession | null;
+  sessions: BrowsingSession[];
+  intensity: 'none' | 'low' | 'moderate' | 'high';
+}
+
+export interface MonthlyBrowsingPatterns {
+  year: number;
+  month: number;
+  totalActiveTime: number;
+  activeDaysCount: number;
+  averageDailyTime: number; // across active days
+  mostActiveDay: DailyBrowsingSummary | null;
+  leastActiveDay: DailyBrowsingSummary | null;
+  mostProductiveDay: DailyBrowsingSummary | null;
+  mostDistractingDay: DailyBrowsingSummary | null;
+  mostVisitedWebsite: {
+    domain: string;
+    websiteName: string;
+    visits: number;
+    totalTime: number;
+    category: ProductivityCategory;
+  } | null;
+  longestSession: BrowsingSession | null;
+}
+
+export type ReplayEventType = 'website' | 'idle' | 'unfocused' | 'paused';
+
+export type ReplayEventFilter =
+  | 'all'
+  | 'productive'
+  | 'neutral'
+  | 'distracting'
+  | 'idle'
+  | 'paused';
+
+export type ReplaySpeedOption = 0.5 | 1 | 2 | 5 | 10 | 20 | 50;
+
+export interface ReplayEvent {
+  id: string;
+  type: ReplayEventType;
+  startTime: number; // Unix ms within selected local day
+  endTime: number;   // Unix ms within selected local day
+  duration: number;  // seconds
+  domain?: string;
+  websiteName?: string;
+  pageTitle?: string;
+  category?: ProductivityCategory;
+  customTag?: string;
+  visitNumber?: number;
+  label: string;
+}
+
+export interface ReplayEndSummary {
+  date: string;
+  totalActiveTime: number;
+  totalVisits: number;
+  websitesVisited: number;
+  productiveTime: number;
+  neutralTime: number;
+  distractingTime: number;
+  idleTime: number;
+  pausedTime: number;
+  longestSession: BrowsingSession | null;
+  contextSwitches: number;
+  mostVisitedWebsite: { domain: string; websiteName: string; visits: number } | null;
+  mostTimeWebsite: { domain: string; websiteName: string; totalTime: number } | null;
+}
+
+
