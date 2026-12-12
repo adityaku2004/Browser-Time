@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 470" width="1120" height="470" role="img" aria-label="Browser Time Architecture and Live Telemetry Pipeline">
+  <defs>
+    <linearGradient id="archBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D1017"/>
+      <stop offset="100%" stop-color="#141923"/>
+    </linearGradient>
+    <linearGradient id="pipeGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#4EECD3"/>
+    </linearGradient>
+    <linearGradient id="pipeGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4EECD3"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1120" height="470" rx="18" fill="url(#archBg)" stroke="#262D3D" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="40" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="18" font-weight="800" fill="#FFFFFF">
+    How Browser Time Works — Real-Time Tracking &amp; Analytics Pipeline
+  </text>
+  <text x="32" y="62" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#94A3B8">
+    Zero external network calls · Instant window-close &amp; idle stop · Unified Chrome &amp; Firefox MV3 storage
+  </text>
+
+  <!-- Animated Connector Paths -->
+  <path id="path1" d="M 278 210 C 310 210, 310 210, 342 210" fill="none" stroke="url(#pipeGrad1)" stroke-width="2.5" stroke-dasharray="6 5">
+    <animate attributeName="stroke-dashoffset" values="22;0" dur="1.4s" repeatCount="indefinite"/>
+  </path>
+  <path id="path2" d="M 562 210 C 594 210, 594 210, 626 210" fill="none" stroke="url(#pipeGrad2)" stroke-width="2.5" stroke-dasharray="6 5">
+    <animate attributeName="stroke-dashoffset" values="22;0" dur="1.4s" repeatCount="indefinite"/>
+  </path>
+  <path id="path3" d="M 846 210 C 878 210, 878 145, 902 145" fill="none" stroke="#4EECD3" stroke-width="2" stroke-dasharray="5 5">
+    <animate attributeName="stroke-dashoffset" values="20;0" dur="1.4s" repeatCount="indefinite"/>
+  </path>
+  <path id="path4" d="M 846 210 C 878 210, 878 265, 902 265" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="5 5">
+    <animate attributeName="stroke-dashoffset" values="20;0" dur="1.4s" repeatCount="indefinite"/>
+  </path>
+  <path id="path5" d="M 846 210 C 878 210, 878 375, 902 375" fill="none" stroke="#10B981" stroke-width="2" stroke-dasharray="5 5">
+    <animate attributeName="stroke-dashoffset" values="20;0" dur="1.4s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Animated Travelling Data Packets -->
+  <circle r="4.5" fill="#38BDF8">
+    <animateMotion dur="1.8s" repeatCount="indefinite" path="M 278 210 L 342 210"/>
+  </circle>
+  <circle r="4.5" fill="#4EECD3">
+    <animateMotion dur="1.8s" begin="0.4s" repeatCount="indefinite" path="M 562 210 L 626 210"/>
+  </circle>
+  <circle r="4" fill="#4EECD3">
+    <animateMotion dur="2s" begin="0.7s" repeatCount="indefinite" path="M 846 210 C 878 210, 878 145, 902 145"/>
+  </circle>
+  <circle r="4" fill="#38BDF8">
+    <animateMotion dur="2s" begin="1.0s" repeatCount="indefinite" path="M 846 210 C 878 210, 878 265, 902 265"/>
+  </circle>
+  <circle r="4" fill="#10B981">
+    <animateMotion dur="2s" begin="1.3s" repeatCount="indefinite" path="M 846 210 C 878 210, 878 375, 902 375"/>
+  </circle>
+
+  <!-- STAGE 1: Browser Events -->
+  <g transform="translate(32, 95)">
+    <rect width="246" height="250" rx="14" fill="#161B26" stroke="#2D3748" stroke-width="1.5"/>
+    <rect x="0" y="0" width="246" height="38" rx="14" fill="#1C2434"/>
+    <circle cx="20" cy="19" r="5" fill="#38BDF8">
+      <animate attributeName="opacity" values="1;0.35;1" dur="1.5s" repeatCount="indefinite"/>
+    </circle>
+    <text x="34" y="23" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#38BDF8">
+      1. BROWSER EVENTS
+    </text>
+    <text x="16" y="58" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#94A3B8">public/background.js</text>
+
+    <g transform="translate(16, 74)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#E2E8F0">
+      <rect width="214" height="26" rx="6" fill="#0F141D" stroke="#252E40"/>
+      <text x="10" y="17">tabs.onActivated / onUpdated</text>
+
+      <rect y="34" width="214" height="26" rx="6" fill="#0F141D" stroke="#252E40"/>
+      <text x="10" y="51">windows.onFocusChanged</text>
+
+      <rect y="68" width="214" height="26" rx="6" fill="#0F141D" stroke="#252E40"/>
+      <text x="10" y="85">windows.onRemoved (stop!)</text>
+
+      <rect y="102" width="214" height="26" rx="6" fill="#0F141D" stroke="#252E40"/>
+      <text x="10" y="119">idle.onStateChanged</text>
+
+      <rect y="136" width="214" height="26" rx="6" fill="#0F141D" stroke="#252E40"/>
+      <text x="10" y="153">alarms (30s heartbeat)</text>
+    </g>
+  </g>
+
+  <!-- STAGE 2: Local Storage Engine -->
+  <g transform="translate(342, 95)">
+    <rect width="220" height="250" rx="14" fill="#161B26" stroke="#2D3748" stroke-width="1.5"/>
+    <rect x="0" y="0" width="220" height="38" rx="14" fill="#182B2B"/>
+    <circle cx="20" cy="19" r="5" fill="#4EECD3"/>
+    <text x="34" y="23" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#4EECD3">
+      2. LOCAL STORAGE
+    </text>
+
+    <text x="16" y="58" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#94A3B8">browsertime_telemetry_v1</text>
+
+    <g transform="translate(16, 74)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#E2E8F0">
+      <rect width="188" height="34" rx="8" fill="#0F141D" stroke="#244042"/>
+      <text x="10" y="15" fill="#4EECD3" font-weight="700">storage.local</text>
+      <text x="10" y="28" font-size="9.5" fill="#94A3B8">Chrome &amp; Firefox persisted</text>
+
+      <rect y="44" width="188" height="34" rx="8" fill="#0F141D" stroke="#252E40"/>
+      <text x="10" y="59" font-weight="700">visitHistory[]</text>
+      <text x="10" y="72" font-size="9.5" fill="#94A3B8">Timestamped tab sessions</text>
+
+      <rect y="88" width="188" height="34" rx="8" fill="#0F141D" stroke="#252E40"/>
+      <text x="10" y="103" font-weight="700">customCategoryTags</text>
+      <text x="10" y="116" font-size="9.5" fill="#94A3B8">Domain labels &amp; rules</text>
+
+      <rect y="132" width="188" height="28" rx="8" fill="#0B231D" stroke="#10B981" stroke-opacity="0.5"/>
+      <text x="10" y="150" font-size="10" fill="#34D399" font-weight="700">AMO data_collection: none</text>
+    </g>
+  </g>
+
+  <!-- STAGE 3: Analytics Services -->
+  <g transform="translate(626, 95)">
+    <rect width="220" height="250" rx="14" fill="#161B26" stroke="#2D3748" stroke-width="1.5"/>
+    <rect x="0" y="0" width="220" height="38" rx="14" fill="#182C26"/>
+    <circle cx="20" cy="19" r="5" fill="#10B981"/>
+    <text x="34" y="23" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#10B981">
+      3. ANALYTICS ENGINE
+    </text>
+
+    <g transform="translate(16, 56)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#E2E8F0">
+      <rect width="188" height="50" rx="8" fill="#0F141D" stroke="#252E40"/>
+      <text x="10" y="18" fill="#38BDF8" font-weight="700">timeTrackingService.ts</text>
+      <text x="10" y="32" font-size="9.5" fill="#94A3B8">Pub/Sub live hook &amp;</text>
+      <text x="10" y="43" font-size="9.5" fill="#94A3B8">productivity score engine</text>
+
+      <rect y="60" width="188" height="50" rx="8" fill="#0F141D" stroke="#252E40"/>
+      <text x="10" y="78" fill="#4EECD3" font-weight="700">websiteReturnService.ts</text>
+      <text x="10" y="92" font-size="9.5" fill="#94A3B8">5-min merge window &amp;</text>
+      <text x="10" y="103" font-size="9.5" fill="#94A3B8">local midnight splitting</text>
+
+      <rect y="120" width="188" height="54" rx="8" fill="#0F141D" stroke="#252E40"/>
+      <text x="10" y="138" fill="#10B981" font-weight="700">calendarReplayService.ts</text>
+      <text x="10" y="152" font-size="9.5" fill="#94A3B8">Overlap-safe day slices &amp;</text>
+      <text x="10" y="164" font-size="9.5" fill="#94A3B8">24h replay event builder</text>
+    </g>
+  </g>
+
+  <!-- STAGE 4: Views -->
+  <g transform="translate(902, 95)" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif">
+    <rect width="186" height="86" rx="12" fill="#161B26" stroke="#4EECD3" stroke-opacity="0.5"/>
+    <text x="14" y="26" font-size="13" font-weight="800" fill="#FFFFFF">Dashboard &amp; Trends</text>
+    <text x="14" y="45" font-size="10.5" fill="#94A3B8">Live KPIs, Weekly Score</text>
+    <text x="14" y="61" font-size="10.5" fill="#94A3B8">Line Chart &amp; 12-Wk Grid</text>
+    <text x="14" y="77" font-family="ui-monospace, monospace" font-size="9.5" fill="#4EECD3">#/dashboard · #/today</text>
+
+    <rect y="108" width="186" height="86" rx="12" fill="#161B26" stroke="#38BDF8" stroke-opacity="0.5"/>
+    <text x="14" y="134" font-size="13" font-weight="800" fill="#FFFFFF">Return Analysis</text>
+    <text x="14" y="153" font-size="10.5" fill="#94A3B8">Per-site monthly heatmap</text>
+    <text x="14" y="169" font-size="10.5" fill="#94A3B8">&amp; 24h visit-bar rows</text>
+    <text x="14" y="185" font-family="ui-monospace, monospace" font-size="9.5" fill="#38BDF8">#/return-analysis</text>
+
+    <rect y="216" width="186" height="94" rx="12" fill="#161B26" stroke="#10B981" stroke-opacity="0.55"/>
+    <text x="14" y="242" font-size="13" font-weight="800" fill="#FFFFFF">Calendar &amp; Replay</text>
+    <text x="14" y="261" font-size="10.5" fill="#94A3B8">Month/Week/Day calendar,</text>
+    <text x="14" y="277" font-size="10.5" fill="#94A3B8">Day Compare &amp; 0.5x–50x</text>
+    <text x="14" y="293" font-size="10.5" fill="#4EECD3">Browsing Replay player</text>
+    <text x="14" y="305" font-family="ui-monospace, monospace" font-size="9.5" fill="#10B981">#/calendar</text>
+  </g>
+
+  <!-- Bottom Safety Strip -->
+  <rect x="32" y="416" width="1056" height="34" rx="8" fill="#0F141D" stroke="#222938"/>
+  <text x="50" y="437" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#94A3B8">
+    Firefox AMO Compliant: Zero innerHTML/dangerouslySetInnerHTML · Static ES lazy chunks · Window-close stops timer immediately
+  </text>
+</svg>

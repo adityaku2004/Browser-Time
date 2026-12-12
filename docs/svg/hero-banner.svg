@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Browser Time v1.2 Live Hero Banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B0E14"/>
+      <stop offset="55%" stop-color="#131722"/>
+      <stop offset="100%" stop-color="#0E1726"/>
+    </linearGradient>
+    <linearGradient id="mintGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4EECD3"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="50%" stop-color="#4EECD3"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <radialGradient id="glowMint" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#4EECD3" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#4EECD3" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dotGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#334155" opacity="0.45"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1200" height="320" rx="20" fill="url(#bgGrad)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#dotGrid)"/>
+  <rect x="1" y="1" width="1198" height="318" rx="19" fill="none" stroke="#262C3A" stroke-width="1.5"/>
+
+  <!-- Ambient Glows -->
+  <circle cx="230" cy="140" r="190" fill="url(#glowMint)">
+    <animate attributeName="r" values="175;205;175" dur="6s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="980" cy="160" r="170" fill="url(#glowMint)">
+    <animate attributeName="r" values="160;185;160" dur="7s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Left Geometric Brand Icon -->
+  <g transform="translate(64, 62)">
+    <rect width="68" height="68" rx="16" fill="#181D27" stroke="#2B3242" stroke-width="1.5"/>
+    <g transform="translate(14, 14) scale(1.12)">
+      <path d="M10 4L18 12H10L2 4H10Z" fill="#4EECD3">
+        <animate attributeName="opacity" values="0.85;1;0.85" dur="3s" repeatCount="indefinite"/>
+      </path>
+      <path d="M18 12L26 20H18L10 12H18Z" fill="#38BDF8">
+        <animate attributeName="opacity" values="1;0.75;1" dur="3s" repeatCount="indefinite"/>
+      </path>
+      <path d="M26 20L34 28H26L18 20H26Z" fill="#4EECD3">
+        <animate attributeName="opacity" values="0.85;1;0.85" dur="3s" repeatCount="indefinite"/>
+      </path>
+    </g>
+  </g>
+
+  <!-- Title & Badges -->
+  <g transform="translate(152, 74)">
+    <rect x="0" y="-18" width="152" height="24" rx="12" fill="#102A27" stroke="#4EECD3" stroke-opacity="0.45"/>
+    <circle cx="14" cy="-6" r="4" fill="#4EECD3">
+      <animate attributeName="opacity" values="1;0.3;1" dur="1.6s" repeatCount="indefinite"/>
+    </circle>
+    <text x="26" y="-2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#4EECD3">
+      RELEASE v1.2 · MV3
+    </text>
+
+    <text x="0" y="42" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="40" font-weight="800" fill="#FFFFFF" letter-spacing="-0.8">
+      Browser Time
+    </text>
+    <text x="0" y="72" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="16" font-weight="500" fill="#94A3B8">
+      Privacy-First Browser Analytics · Return Analysis · Website Calendar · 24h Browsing Replay
+    </text>
+
+    <!-- Feature Pills -->
+    <g transform="translate(0, 96)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">
+      <rect x="0" y="0" width="142" height="28" rx="8" fill="#161C28" stroke="#2D3648"/>
+      <circle cx="14" cy="14" r="3.5" fill="#10B981"/>
+      <text x="24" y="18" fill="#E2E8F0">100% Local Data</text>
+
+      <rect x="154" y="0" width="166" height="28" rx="8" fill="#161C28" stroke="#2D3648"/>
+      <circle cx="168" cy="14" r="3.5" fill="#38BDF8"/>
+      <text x="178" y="18" fill="#E2E8F0">Chrome &amp; Firefox</text>
+
+      <rect x="332" y="0" width="154" height="28" rx="8" fill="#161C28" stroke="#2D3648"/>
+      <circle cx="346" cy="14" r="3.5" fill="#4EECD3"/>
+      <text x="356" y="18" fill="#E2E8F0">0.5x–50x Replay</text>
+
+      <rect x="498" y="0" width="146" height="28" rx="8" fill="#161C28" stroke="#2D3648"/>
+      <circle cx="512" cy="14" r="3.5" fill="#F59E0B"/>
+      <text x="522" y="18" fill="#E2E8F0">Dark &amp; Light UI</text>
+    </g>
+  </g>
+
+  <!-- Right Side Live Productivity Gauge Widget -->
+  <g transform="translate(880, 46)">
+    <rect width="260" height="228" rx="18" fill="#151923" stroke="#2A3142" stroke-width="1.5"/>
+    <text x="20" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#64748B" letter-spacing="1.2">
+      LIVE PRODUCTIVITY SCORE
+    </text>
+
+    <!-- Animated Circular Gauge -->
+    <g transform="translate(130, 114)">
+      <circle r="54" fill="none" stroke="#1E2534" stroke-width="10"/>
+      <circle r="54" fill="none" stroke="url(#ringGrad)" stroke-width="10" stroke-linecap="round"
+        stroke-dasharray="339.29" stroke-dashoffset="74" transform="rotate(-90)">
+        <animate attributeName="stroke-dashoffset" values="92;64;74;60;92" dur="7s" repeatCount="indefinite"/>
+      </circle>
+      <text x="0" y="6" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="28" font-weight="800" fill="#FFFFFF">
+        82
+      </text>
+      <text x="0" y="24" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#4EECD3">
+        Deep Focus
+      </text>
+    </g>
+
+    <!-- Live Mini Bar Pulse -->
+    <g transform="translate(20, 192)">
+      <rect x="0" y="0" width="220" height="8" rx="4" fill="#1E2534"/>
+      <rect x="0" y="0" width="144" height="8" rx="4" fill="#10B981">
+        <animate attributeName="width" values="136;154;144;158;136" dur="6s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="150" y="0" width="38" height="8" rx="4" fill="#38BDF8"/>
+      <rect x="192" y="0" width="24" height="8" rx="4" fill="#F43F5E"/>
+      <text x="0" y="22" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#94A3B8">
+        github.com · 4h 18m active
+      </text>
+    </g>
+  </g>
+
+  <!-- Animated Bottom Wave Pulse -->
+  <path d="M 0 296 Q 150 278 300 296 T 600 296 T 900 296 T 1200 296" fill="none" stroke="url(#mintGrad)" stroke-width="2" opacity="0.45">
+    <animate attributeName="d"
+      values="M 0 296 Q 150 278 300 296 T 600 296 T 900 296 T 1200 296;
+              M 0 296 Q 150 312 300 296 T 600 296 T 900 296 T 1200 296;
+              M 0 296 Q 150 278 300 296 T 600 296 T 900 296 T 1200 296"
+      dur="5s" repeatCount="indefinite"/>
+  </path>
+</svg>

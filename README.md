@@ -1,410 +1,267 @@
-# ⏱️ Browser Time — Productivity & Time Tracking Extension
+<p align="center">
+  <img src="./docs/svg/hero-banner.svg" alt="Browser Time v1.2 — Live Productivity & Time Tracking Banner" width="100%" />
+</p>
 
-[![React](https://img.shields.io/badge/React-19.0-61dafb?logo=react&logoColor=black)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38bdf8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Vite](https://img.shields.io/badge/Vite-6.2-646cff?logo=vite&logoColor=white)](https://vitejs.dev/)
-[![Chrome & Firefox](https://img.shields.io/badge/Browser_Extension-Chrome_&_Firefox-10b981?logo=googlechrome&logoColor=white)](https://developer.chrome.com/docs/extensions/)
+<h1 align="center">Browser Time — Productivity &amp; Time Tracking Extension (v1.2)</h1>
 
-**Browser Time** is a desktop-grade productivity analytics application and browser extension companion. Designed with a dark-first cyber aesthetic, it empowers users to monitor active vs. idle browsing time, classify domains into Productive, Neutral, and Distracting categories, inspect active browser tabs, and review historical trends with interactive heatmaps and score factor breakdowns.
+<p align="center">
+  <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-19.0-61dafb?logo=react&logoColor=black" alt="React 19" /></a>
+  <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-5.8-3178c6?logo=typescript&logoColor=white" alt="TypeScript 5.8" /></a>
+  <a href="https://tailwindcss.com/"><img src="https://img.shields.io/badge/Tailwind_CSS-v4-38bdf8?logo=tailwindcss&logoColor=white" alt="Tailwind CSS v4" /></a>
+  <a href="https://vite.dev/"><img src="https://img.shields.io/badge/Vite-6.2-646cff?logo=vite&logoColor=white" alt="Vite 6.2" /></a>
+  <a href="https://developer.chrome.com/docs/extensions/"><img src="https://img.shields.io/badge/Extension-Chrome_&_Firefox_MV3-10b981?logo=googlechrome&logoColor=white" alt="Chrome and Firefox MV3" /></a>
+  <img src="https://img.shields.io/badge/Version-1.2-4EECD3" alt="Version 1.2" />
+  <img src="https://img.shields.io/badge/Privacy-100%25_Local_Storage-10b981" alt="100% Local Storage" />
+</p>
+
+**Browser Time** is a privacy-first productivity analytics dashboard and cross-browser **Manifest V3** extension for **Google Chrome**, **Chromium browsers** (Edge, Brave, Arc), and **Mozilla Firefox**. It tracks active tab usage locally in your browser, classifies domains into Productive, Neutral, Distracting, and Custom categories, visualizes revisit habits across months, and lets you scrub or play back any full day of browsing chronologically with **Browsing Replay**.
 
 ---
 
 ## 📑 Table of Contents
 
-- [Key Features](#-key-features)
+- [Live Architecture & How It Works](#-live-architecture--how-it-works)
+- [Live Calendar & Browsing Replay Preview](#-live-calendar--browsing-replay-preview)
+- [Core Features (v1.2)](#-core-features-v12)
+- [Privacy, Accuracy & Firefox AMO Compliance](#-privacy-accuracy--firefox-amo-compliance)
 - [Prerequisites](#-prerequisites)
 - [Quick Start (Local Web Dev)](#-quick-start-local-web-dev)
-- [Compiling the Extension](#-compiling-the-extension)
+- [Compiling the Extension (Chrome & Firefox)](#-compiling-the-extension-chrome--firefox)
 - [Testing in Google Chrome & Chromium](#-testing-in-google-chrome--chromium)
 - [Testing in Mozilla Firefox](#-testing-in-mozilla-firefox)
-- [Creating & Installing a Firefox `.xpi` Package](#-creating--installing-a-firefox-xpi-package)
-- [Extension Architecture & Migration Guide](#-extension-architecture--migration-guide)
+- [Creating & Validating a Firefox `.xpi` Package](#-creating--validating-a-firefox-xpi-package)
 - [Project Directory Structure](#-project-directory-structure)
 - [Available npm Scripts](#-available-npm-scripts)
 - [Troubleshooting & FAQ](#-troubleshooting--faq)
 
 ---
 
-## 🚀 Key Features
+## ⚙️ Live Architecture & How It Works
 
-* **Command Dashboard**: Live stat cards displaying Total Active Time, Productive Focus %, Distraction %, and real-time circular Productivity Score gauge.
-* **12-Week Browsing Heatmap**: GitHub-style interactive activity matrix mapping daily browsing intensity, hover tooltips, and day selection.
-* **Hourly Breakdown Area Chart**: 24-hour stacked activity curves displaying productive, neutral, and distracting hours.
-* **Website Management & Categorization**: Searchable domain table with quick reclassification (Productive / Neutral / Distracting), duration bars, and quick blacklist toggling.
-* **Active Tabs Monitor**: Live inspection of open browser tabs with active indicators, domain tags, memory usage indicators, and simulated focus mode.
-* **Daily Timeline (`/today`)**: Chronological browsing audit feed with time badges and category filters.
-* **Long-Term Analytics (`/history`)**: Daily, Weekly, and Monthly aggregated reports, weekly comparative bar charts, and trends.
-* **Extension Popup Companion**: Pixel-perfect `360px × 520px` extension action popup featuring active domain timer, today's productivity score, pause/resume tracking toggle, and direct dashboard launch.
-* **Modular Service Abstraction**: All metrics flow through `services/timeTrackingService.ts` via an event-driven pub/sub pattern, architected specifically for simple substitution with `chrome.*` and `browser.*` APIs.
+<p align="center">
+  <img src="./docs/svg/how-it-works-architecture.svg" alt="Browser Time Live Architecture & Data Pipeline SVG" width="100%" />
+</p>
+
+1. **Background Event Capture (`public/background.js`)**:
+   - Listens to `tabs.onActivated`, `tabs.onUpdated`, `tabs.onRemoved`, `windows.onFocusChanged`, `windows.onRemoved`, `idle.onStateChanged`, and periodic `alarms` (`browsertime-heartbeat`).
+   - Clicking the browser toolbar icon opens the full analytics dashboard directly in a new tab (`index.html#/dashboard`).
+   - Closing a browser window, switching to an unfocused window, closing the active tab, or triggering OS idle/lock **immediately commits elapsed time and halts the timer** so closed or idle windows never accrue phantom usage.
+2. **Local Persistence (`browsertime_telemetry_v1`)**:
+   - All tracked domain totals, timestamped `WebsiteVisit` sessions, custom domain tags, and user preferences persist exclusively inside `chrome.storage.local` / `browser.storage.local` and `localStorage`.
+3. **Overlap-Safe Analytics Engines (`src/services/`)**:
+   - `timeTrackingService.ts`: Pub/Sub React bridge, domain classifier, score calculation, and window-lifecycle handlers.
+   - `websiteReturnService.ts`: Normalizes visits, merges short `< 5 min` tab-switch returns into coherent sessions, and splits midnight-crossing visits accurately by local date (`YYYY-MM-DD`).
+   - `calendarReplayService.ts`: Produces overlap-free daily summaries, monthly patterns, multi-day hourly comparisons, and 24-hour chronological replay events.
+
+---
+
+## 🎬 Live Calendar & Browsing Replay Preview
+
+<p align="center">
+  <img src="./docs/svg/live-replay-calendar-demo.svg" alt="Website Calendar and 24-Hour Browsing Replay Animated SVG" width="100%" />
+</p>
+
+Select any day in the **Website Calendar** and click **Replay This Day** to launch the interactive **Browsing Replay** timeline (`12:00 AM`–`11:59 PM`) with variable playback speeds (`0.5x`–`50x`), draggable scrubbing, live cumulative counters, explicit `Idle` / `Unfocused` / `Paused` bands, and end-of-day replay statistics.
+
+---
+
+## 🚀 Core Features (v1.2)
+
+### 1. Command Dashboard & Weekly Trends (`#/dashboard`)
+- **Live KPI Cards & Productivity Gauge**: Real-time Active Time, Productive Focus %, Distraction %, and circular Productivity Score (`0–100`) with factor breakdown.
+- **Weekly Trends**: Interactive Recharts line chart visualizing productivity score progression over the last 7 days.
+- **12-Week Browsing Heatmap**: GitHub-style intensity grid with hover tooltips and clickable day summaries.
+- **24-Hour Hourly Breakdown & Top Websites**: Stacked area activity curves and ranked domain breakdown.
+
+### 2. Website Return Analysis (`#/return-analysis`)
+- **Real Tracked Website Overview**: Search, filter by category/custom tags, and sort tracked sites by total time, visit count, average duration, or recency.
+- **Monthly Heatmap & Usage Timeline**: Per-website GitHub-style monthly calendar alongside horizontal 24-hour (`00:00–24:00`) per-day visit bars showing exact session start/end timestamps.
+- **Return Frequency & Cross-Site Comparison**: Month-over-month deltas, return gap intervals, and multi-website comparison charts.
+
+### 3. Website Visit Calendar (`#/calendar`)
+- **Month / Week / Day Views**: Monday–Sunday 7-column calendar displaying total time, website count, visit count, activity intensity levels, and category color bars (**Green** Productive, **Blue** Neutral, **Red** Distracting, **Orange** Custom Categories).
+- **Calendar Heatmap Mode**: Switch metrics across Total Time, Productive Time, Distraction Time, Visits, or Websites Visited.
+- **Daily Details Panel**: Complete 9-metric daily summary, sortable website list with inline daily site analytics, and chronological session timeline with previous/next website context.
+- **Compare Different Days & Monthly Patterns**: Overlaid Recharts hourly line comparisons between any two dates, monthly peak/focus records, and per-website monthly highlights.
+
+### 4. Browsing Replay (inside `#/calendar` → `Replay This Day`)
+- **24-Hour Interactive Playhead**: Color-coded blocks for website sessions, `Idle`, `Browser Unfocused`, and `Tracking Paused` intervals, leaving untracked periods cleanly marked as `Unrecorded` rather than mislabeling them as idle.
+- **Media Transport & Keyboard Shortcuts**: Play, Pause, Stop, Previous Session, Next Session, Replay from Beginning, Speed selector (`0.5x`–`50x`), configurable compression rate (`30s/sec`–`10m/sec`), and keyboard controls (`Space`, `←`, `→`).
+- **Live Telemetry & Filterable Event List**: Real-time active domain, page title, session timer, cumulative totals, event category filters, and an End-of-Replay summary card.
+
+### 5. Theme Support, Tabs, History & Settings
+- **Dark & Light Modes**: Instant Sun/Moon theme switcher synchronized across sidebar, header, charts, heatmaps, and persisted settings (`html.theme-light`).
+- **Today (`#/today`), Websites (`#/websites`), Tabs (`#/tabs`), Productivity (`#/productivity`), History (`#/history`), & Settings (`#/settings`)**: Complete domain classification rules, excluded domain management, JSON export/import backup (`v1.2`), and Extension Popup `360px × 520px` live preview modal.
+
+---
+
+## 🛡️ Privacy, Accuracy & Firefox AMO Compliance
+
+- **Zero External Transmission**: All browsing telemetry stays strictly inside the user's browser storage (`data_collection_permissions: { "required": ["none"] }`).
+- **Firefox AMO Security Rules**: Zero `innerHTML`, `outerHTML`, or `dangerouslySetInnerHTML` assignments in application source code, and zero dynamic variable `import(...)` expressions (only static `React.lazy` chunks).
+- **Clean Real-vs-Sample Data Separation**: Website Return Analysis operates strictly on real recorded `WebsiteVisit` history; Website Calendar & Browsing Replay use real recorded sessions whenever available and fall back read-only to deterministic sample data only before real tracking data exists.
 
 ---
 
 ## 💻 Prerequisites
 
-Ensure you have the following installed on your machine:
-
 1. **Node.js**: `v18.0.0` or higher (`v20.x` or `v22.x` LTS recommended)
-2. **npm** (bundled with Node.js) or **bun** / **pnpm** / **yarn**
-3. **Google Chrome** (v109+ for Manifest V3) or any Chromium browser (Edge, Brave, Arc, Opera, Vivaldi)
-4. **Mozilla Firefox** (v109+ for Manifest V3 support, or Firefox Developer Edition)
+2. **npm** (bundled with Node.js) or **bun** / **pnpm**
+3. **Google Chrome** / Chromium browser (`v109+` for Manifest V3)
+4. **Mozilla Firefox** (`v109+` for Manifest V3 support, or Firefox Developer Edition)
 
 ---
 
 ## ⚡ Quick Start (Local Web Dev)
 
-To run the interactive UI dashboard immediately in your browser:
-
 ```bash
 # 1. Install dependencies
 npm install
 
-# 2. Start the Vite development server
+# 2. Start the Vite development server on http://localhost:3000
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-> **Tip**: You can preview the extension popup interface at any time by clicking **"Popup View"** in the top navigation bar or the tracking indicator in the bottom-left sidebar.
+> **Tip**: Click **"Extension Popup"** in the left sidebar at any time to preview the compact `360px × 520px` toolbar popup experience inside the web app.
 
 ---
 
-## 📦 Compiling the Extension
+## 📦 Compiling the Extension (Chrome & Firefox)
 
-Running the build command automatically produces **both** production extensions in dedicated directories:
-* **`chrome-dist/`** — Configured for Google Chrome, Brave, Microsoft Edge, Opera, and Arc (Manifest V3 Service Worker).
-* **`firefox-dist/`** — Configured for Mozilla Firefox and Firefox Developer Edition (Gecko ID + background scripts).
-
-### Compile Both Distributions in One Step
 ```bash
+npm run clean
 npm run build
 ```
-This single command runs `vite build` followed by the multi-browser packager. It outputs:
-* `dist/` (Base web build)
-* `chrome-dist/` (Manifest V3 Chrome bundle)
-* `firefox-dist/` (Manifest V3 Firefox bundle)
 
-You can also run `npm run build:chrome` or `npm run build:firefox` which execute the same unified compilation pipeline.
+This runs Vite (`base: './'`) and `scripts/build-extensions.js`, generating:
+- **`dist/`** — Standalone compiled web bundle
+- **`chrome-dist/`** — Chrome/Edge/Brave/Arc Manifest V3 extension (`service_worker: "background.js"`)
+- **`firefox-dist/`** — Firefox Manifest V3 extension (`scripts: ["background.js"]`, `gecko.id`, `data_collection_permissions`)
 
-### Verification of Generated Folders
-After running `npm run build`, your project directory will contain:
 ```
 ├── chrome-dist/                 # Load unpacked into chrome://extensions
 │   ├── assets/                  # Bundled JS and CSS chunks
 │   ├── icons/                   # Extension icons (16px, 48px, 128px PNGs + SVG)
 │   ├── background.js            # Background service worker
-│   ├── index.html               # Main dashboard & popup entrypoint
-│   └── manifest.json            # Chrome MV3 manifest (service_worker: "background.js")
+│   ├── index.html               # Analytics dashboard & popup entrypoint
+│   └── manifest.json            # Chrome MV3 manifest (v1.2)
 │
 └── firefox-dist/                # Load unpacked into about:debugging
     ├── assets/                  # Bundled JS and CSS chunks
     ├── icons/                   # Extension icons
     ├── background.js            # Background script
-    ├── index.html               # Main dashboard & popup entrypoint
-    └── manifest.json            # Firefox MV3 manifest (with Gecko ID)
+    ├── index.html               # Analytics dashboard & popup entrypoint
+    └── manifest.json            # Firefox MV3 manifest (v1.2 + Gecko settings)
 ```
 
 ---
 
 ## 🌐 Testing in Google Chrome & Chromium
 
-Follow these steps to load and test Browser Time as an unpacked extension in Google Chrome, Brave, Edge, or Arc:
-
-### Step 1: Open the Extensions Management Page
-1. In Google Chrome, navigate to:
-   ```
-   chrome://extensions
-   ```
-   *(For Microsoft Edge, use `edge://extensions`; for Brave, use `brave://extensions`)*
-
-### Step 2: Enable Developer Mode
-1. In the top-right corner of the page, toggle the **"Developer mode"** switch to **ON**.
-
-### Step 3: Load Unpacked Extension
-1. Click the **"Load unpacked"** button in the top-left toolbar.
-2. In the file picker dialog, navigate to your project directory and select the **`chrome-dist`** folder.
-3. Click **Select Folder** (or **Open**).
-
-### Step 4: Verify and Pin
-1. **Browser Time — Productivity & Time Tracking** will now appear in your list of active extensions with version `1.2`.
-2. Click the puzzle icon (Extensions menu) in Chrome's top-right toolbar and click the **Pin** 📌 icon next to **Browser Time**.
-
-### Step 5: Test Full New-Tab Analytics Dashboard
-* **Toolbar Icon Launch**: Click the **Browser Time** icon in Chrome's toolbar. It automatically opens a full new browser tab (`chrome-extension://<YOUR_EXTENSION_ID>/index.html#/dashboard`) displaying your complete analytics dashboard.
-* **Context Menu Launch**: Right-click the extension icon and choose **"Open Browser Time Dashboard"** at any time.
-
-### Step 6: Debugging & Hot Reloading
-* To inspect the extension popup: Right-click inside the popup window and select **Inspect**.
-* To inspect the background worker: On `chrome://extensions`, click **"service worker"** under the Browser Time card to open dedicated DevTools.
-* To reload after making code changes: Run `npm run build`, then click the circular **Reload** (⟳) icon on the Browser Time card in `chrome://extensions`.
+1. Open `chrome://extensions` (or `edge://extensions` / `brave://extensions`).
+2. Toggle **Developer mode** to **ON**.
+3. Click **Load unpacked** and select the **`chrome-dist/`** folder.
+4. Verify **Browser Time — Productivity & Time Tracking** appears at version **`1.2`**.
+5. Click the extension toolbar icon to open the full analytics dashboard in a new tab (`chrome-extension://<ID>/index.html#/dashboard`), or right-click the icon and select **"Open Browser Time Dashboard"**.
 
 ---
 
 ## 🦊 Testing in Mozilla Firefox
 
-Firefox supports loading temporary add-ons directly or via the Mozilla `web-ext` development runner.
+### Method A: Temporary Add-on via `about:debugging`
+1. Run `npm run build` to generate `firefox-dist/`.
+2. Open `about:debugging#/runtime/this-firefox` in Firefox.
+3. Click **Load Temporary Add-on...** and select **`firefox-dist/manifest.json`**.
+4. Click the **Browser Time** toolbar icon to launch `moz-extension://<UUID>/index.html#/dashboard`.
 
-### Method A: Temporary Add-on via `about:debugging` (Recommended)
-
-#### Step 1: Compile the Extension
+### Method B: Using `web-ext`
 ```bash
 npm run build
-```
-*(This automatically prepares `firefox-dist/` with the Firefox-compatible Gecko ID and background settings in `manifest.json`)*.
-
-#### Step 2: Open Firefox Debugging Page
-1. In Firefox's address bar, type:
-   ```
-   about:debugging#/runtime/this-firefox
-   ```
-   and press **Enter**.
-
-#### Step 3: Load Temporary Add-on
-1. Click the **"Load Temporary Add-on..."** button.
-2. Navigate to your project's **`firefox-dist/`** folder.
-3. Select either **`firefox-dist/manifest.json`** or **`firefox-dist/index.html`** and click **Open**.
-
-#### Step 4: Test in Firefox
-1. The **Browser Time** extension icon will appear on Firefox's toolbar.
-2. Click the toolbar icon to open the full analytics dashboard in a new browser tab (`moz-extension://<EXTENSION_UUID>/index.html#/dashboard`).
-3. You can also preview the compact popup view inside the dashboard using the **"Extension Popup"** button in the sidebar.
-
-#### Step 5: Reloading in Firefox
-* When you rebuild (`npm run build`), click the **Reload** button under the extension's entry on `about:debugging#/runtime/this-firefox`.
-* Click **Inspect** to open Firefox's WebExtension Developer Tools (console, network, and storage inspection).
-
----
-
-### Method B: Using Mozilla's `web-ext` CLI Runner
-
-You can also run Firefox with the extension preloaded using Mozilla's official CLI tool without installing it globally:
-
-```bash
-# 1. Build the extensions
-npm run build
-
-# 2. Launch Firefox with web-ext targeting firefox-dist
 npx web-ext run --source-dir firefox-dist/
 ```
-`web-ext` launches a dedicated, sandboxed Firefox instance with the extension installed, featuring automatic reloads whenever files in `firefox-dist/` change.
 
 ---
 
-## 📦 Creating & Installing a Firefox `.xpi` Package
-
-Firefox `.xpi` files are standard ZIP archives whose root contains `manifest.json` (not wrapped inside an extra subfolder).
-
-### Step 1: Build and Validate the Firefox Bundle
+## 📦 Creating & Validating a Firefox `.xpi` Package
 
 ```bash
-# 1. Clean old artifacts and compile fresh chrome-dist/ and firefox-dist/
-npm run clean
-npm run build
+# 1. Clean & compile fresh extension bundles
+npm run clean && npm run build
 
 # 2. Validate against Mozilla Add-ons (AMO) linter rules
 npx addons-linter firefox-dist/
 ```
-Verify that `manifest.json` inside `firefox-dist/` passes with `0 errors` (including `browser_specific_settings.gecko.data_collection_permissions: { "required": ["none"] }`).
 
-### Step 2: Create the `.xpi` File
-
-Choose **either** Mozilla's `web-ext` CLI (recommended) or a standard ZIP command:
-
-#### Option 1: Using `web-ext` (Recommended)
+### Package into `.xpi`
 ```bash
+# Option 1: Using web-ext
 npx web-ext build --source-dir firefox-dist/ --artifacts-dir web-ext-artifacts/ --overwrite-dest
-```
-This outputs a `.zip` package inside `web-ext-artifacts/`. Rename it to `.xpi` if installing directly:
-```bash
 cp web-ext-artifacts/browser_time-1.2.zip web-ext-artifacts/browser-time-1.2.xpi
+
+# Option 2: Standard zip from inside firefox-dist/
+cd firefox-dist && zip -r ../browser-time-1.2.xpi . && cd ..
 ```
 
-#### Option 2: Using `zip` (macOS / Linux)
-> **Important**: Run `zip` from **inside** `firefox-dist/` so `manifest.json` sits at the root of the `.xpi` archive.
-```bash
-cd firefox-dist
-zip -r ../browser-time-1.2.xpi .
-cd ..
-```
-
-#### Option 3: Using PowerShell (Windows)
-```powershell
-Compress-Archive -Path .\firefox-dist\* -DestinationPath .\browser-time.zip -Force
-Move-Item -Path .\browser-time.zip -Destination .\browser-time-1.2.xpi -Force
-```
-
-### Step 3: Sign `.xpi` for Standard Firefox Releases (AMO)
-
-Standard Firefox releases require add-ons to be signed by Mozilla before permanent installation:
-
-1. **Upload via AMO Developer Hub**:
-   - Zip the contents of `firefox-dist/` (or upload `browser-time-1.2.xpi` / `browser_time-1.2.zip`) at [addons.mozilla.org/developers](https://addons.mozilla.org/developers/).
-   - Submit for **Self-distribution** (unlisted signed `.xpi`) or **On this site** (public listing).
-   - Download the signed `.xpi` file once AMO finishes validation.
-2. **Or sign via CLI with `web-ext sign`**:
-   ```bash
-   npx web-ext sign \
-     --source-dir firefox-dist/ \
-     --artifacts-dir web-ext-artifacts/ \
-     --api-key "<AMO_JWT_ISSUER>" \
-     --api-secret "<AMO_JWT_SECRET>"
-   ```
-
-### Step 4: Install & Test the `.xpi` in Firefox
-
-1. **For a Signed `.xpi` (All Firefox editions)**:
-   - Open Firefox and press `Ctrl+O` (or `Cmd+O` on macOS), or drag and drop the `.xpi` file directly onto a Firefox tab.
-   - Or open `about:addons` → click the gear icon ⚙️ → **Install Add-on From File...** → select your `.xpi` file → click **Add**.
-2. **For an Unsigned `.xpi` (Local testing in Firefox Developer Edition / Nightly / ESR)**:
-   - Navigate to `about:config` in the address bar and accept the risk prompt.
-   - Search for `xpinstall.signatures.required` and toggle it to **`false`**.
-   - Open `about:addons` → gear icon ⚙️ → **Install Add-on From File...** → select `browser-time-1.2.xpi`.
-3. **Verify Tracking & Window-Close Behavior**:
-   - Click the **Browser Time** toolbar icon to inspect live tracking.
-   - Switch between tabs and verify active domain tracking updates.
-   - Close the browser window (`Alt+F4` / `Cmd+W` / close button) and verify tracking stops immediately without accruing phantom idle/closed time.
-
----
-
-## 🔌 Extension Architecture & Migration Guide
-
-Browser Time is intentionally structured to decouple UI state management from browser APIs, allowing standard web testing during development and native extension execution in production.
-
-### Data Flow Diagram
-
-```
-┌────────────────────────────────────────────────────────┐
-│               Browser Time React UI                    │
-│   (Dashboard, Today, Websites, Tabs, History, Popup)   │
-└──────────────────────────┬─────────────────────────────┘
-                           │ Subscribes to changes
-                           ▼
-┌────────────────────────────────────────────────────────┐
-│             useTimeTracking React Hook                 │
-└──────────────────────────┬─────────────────────────────┘
-                           │ Calls methods
-                           ▼
-┌────────────────────────────────────────────────────────┐
-│      TimeTrackingService (services/timeTrackingService)│
-│                                                        │
-│  • Current session ticker                              │
-│  • Domain aggregation & classification                 │
-│  • Score calculations                                  │
-│  • Pub/Sub notification listeners                      │
-└───────────┬────────────────────────────────┬───────────┘
-            │ Current: Mock / Local State    │ Production: Native Extension APIs
-            ▼                                ▼
-┌───────────────────────┐        ┌───────────────────────────────────┐
-│  src/data/mockData.ts │        │  chrome.tabs / browser.tabs       │
-│  (Realistic dataset)  │        │  chrome.idle / browser.idle       │
-│                       │        │  chrome.storage.local             │
-└───────────────────────┘        └───────────────────────────────────┘
-```
-
-### Transitioning from Mock Data to Live Browser APIs
-
-When connecting real browsing activity:
-
-1. **Active Tab Tracking**:
-   In `public/background.js` or `src/services/browserApiAdapter.ts`, listen to tab events:
-   ```ts
-   // Listen for active tab switch
-   chrome.tabs.onActivated.addListener(async (activeInfo) => {
-     const tab = await chrome.tabs.get(activeInfo.tabId);
-     if (tab?.url) {
-       const domain = new URL(tab.url).hostname;
-       timeTrackingService.recordTabSwitch(domain, tab.title);
-     }
-   });
-
-   // Listen for URL changes
-   chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
-     if (changeInfo.url) {
-       const domain = new URL(changeInfo.url).hostname;
-       timeTrackingService.recordUrlChange(domain, tab.title);
-     }
-   });
-   ```
-
-2. **Idle Detection**:
-   Use `chrome.idle` to pause tracking when the user steps away:
-   ```ts
-   chrome.idle.setDetectionInterval(60); // 60 seconds
-   chrome.idle.onStateChanged.addListener((state) => {
-     if (state === 'idle' || state === 'locked') {
-       timeTrackingService.setTrackingPaused(true);
-     } else if (state === 'active') {
-       timeTrackingService.setTrackingPaused(false);
-     }
-   });
-   ```
-
-3. **Persistent Storage**:
-   Swap in `chrome.storage.local` inside `src/services/timeTrackingService.ts`:
-   ```ts
-   // Save state
-   await chrome.storage.local.set({ browserTimeData: this.serialize() });
-
-   // Load state on startup
-   const result = await chrome.storage.local.get(['browserTimeData']);
-   if (result.browserTimeData) {
-     this.hydrate(result.browserTimeData);
-   }
-   ```
+Upload the resulting archive to [addons.mozilla.org/developers](https://addons.mozilla.org/developers/) or sign via `npx web-ext sign`.
 
 ---
 
 ## 📁 Project Directory Structure
 
 ```
+├── docs/
+│   └── svg/                              # Live animated SVG diagrams for README
+│       ├── hero-banner.svg
+│       ├── how-it-works-architecture.svg
+│       └── live-replay-calendar-demo.svg
 ├── public/
-│   ├── background.js            # Background service worker for extension
-│   ├── icons/                   # Chrome & Firefox extension icons (16, 48, 128px)
-│   │   ├── icon-16.png
-│   │   ├── icon-48.png
-│   │   ├── icon-128.png
-│   │   └── icon.svg
-│   ├── manifest.json            # Chrome MV3 manifest template
-│   └── manifest.firefox.json    # Firefox MV3 manifest template
+│   ├── background.js                     # Chrome/Firefox MV3 background tracker
+│   ├── icons/                            # Extension icon assets (16, 48, 128px PNG + SVG)
+│   ├── manifest.json                     # Chrome MV3 manifest template (v1.2)
+│   └── manifest.firefox.json             # Firefox MV3 manifest template (v1.2)
+├── scripts/
+│   ├── build-extensions.js               # Generates chrome-dist/ and firefox-dist/
+│   └── generate-icons.js                 # Generates PNG icon sizes
 ├── src/
 │   ├── components/
-│   │   ├── charts/              # Recharts visualizations (Heatmap, Area, Donut, Bar)
-│   │   │   ├── ActivityHeatmap.tsx
-│   │   │   ├── HourlyActivityChart.tsx
-│   │   │   ├── ProductivityDonut.tsx
-│   │   │   └── WeeklyComparisonChart.tsx
-│   │   ├── common/              # Modals, badges, stat cards, progress bars
-│   │   │   ├── Badge.tsx
-│   │   │   ├── ExtensionPopupModal.tsx
-│   │   │   ├── PrivacyModal.tsx
-│   │   │   ├── ProgressBar.tsx
-│   │   │   ├── StatCard.tsx
-│   │   │   └── TrackingStatusModal.tsx
-│   │   ├── dashboard/           # Top websites card, score breakdown card
-│   │   ├── layout/              # Sidebar, Header, Responsive Shell
-│   │   ├── tabs/                # Open tab inspection card
-│   │   ├── today/               # Detailed timeline feed
-│   │   └── websites/            # Searchable, filterable websites data table
+│   │   ├── calendar/                     # MonthlyCalendarGrid, CalendarHeatmapView,
+│   │   │                                 # DailyDetailsPanel, DayComparisonPanel,
+│   │   │                                 # MonthlyPatternsAndSiteTracker
+│   │   ├── charts/                       # ActivityHeatmap, HourlyActivityChart,
+│   │   │                                 # ProductivityDonut, WeeklyComparisonChart
+│   │   ├── common/                       # Badge, StatCard, ProgressBar, Modals
+│   │   ├── dashboard/                    # ScoreBreakdown, TopWebsites, WeeklyTrendsChart
+│   │   ├── layout/                       # AppLayout, Sidebar, Header
+│   │   ├── replay/                       # BrowsingReplayView (24h timeline + controls)
+│   │   ├── returnAnalysis/               # Return Analysis heatmap, timeline & comparisons
+│   │   ├── tabs/                         # Open tabs monitor
+│   │   ├── today/                        # Today's chronological timeline
+│   │   └── websites/                     # Searchable domain categorization table
 │   ├── data/
-│   │   └── mockData.ts          # Comprehensive realistic browsing seed data
+│   │   └── mockData.ts                   # Clean empty initializers & settings defaults
 │   ├── hooks/
-│   │   └── useTimeTracking.ts   # Custom React hook for live telemetry
-│   ├── pages/                   # Route views (Dashboard, Today, Websites, Tabs, etc.)
+│   │   ├── useTimeTracking.ts            # Live pub/sub telemetry hook
+│   │   └── useBrowsingReplay.ts          # 24h playback engine & live playhead telemetry
+│   ├── pages/                            # Route pages (Dashboard, Today, Websites, Tabs,
+│   │                                     # Productivity, History, ReturnAnalysis,
+│   │                                     # WebsiteCalendar, Settings)
+│   ├── router/
+│   │   └── HashRouter.tsx                # Extension-safe hash router
 │   ├── services/
-│   │   └── timeTrackingService.ts # Time tracking data abstraction service
+│   │   ├── timeTrackingService.ts        # Core state, classification & browser hooks
+│   │   ├── websiteReturnService.ts       # Session merging & monthly return analytics
+│   │   └── calendarReplayService.ts      # Calendar aggregation & replay event engine
 │   ├── types/
-│   │   └── index.ts             # TypeScript domain definitions
+│   │   └── index.ts                      # TypeScript interfaces & types
 │   ├── utils/
-│   │   └── formatters.ts        # Time string formatters, color mappers
-│   ├── App.tsx                  # HashRouter application root
-│   ├── index.css                # Tailwind CSS v4 styling & dark theme tokens
-│   └── main.tsx                 # React DOM mount point
-├── scripts/
-│   └── generate-icons.js        # Script generating pixel-perfect PNG icon assets
-├── index.html                   # HTML entrypoint
-├── package.json                 # Project configuration & build scripts
-├── tsconfig.json                # TypeScript compiler configuration
-└── vite.config.ts               # Vite bundler configuration (relative base for MV3)
+│   │   └── formatters.ts                 # Duration/timer formatters & category helpers
+│   ├── App.tsx                           # Lazy-loaded routes & theme class sync
+│   ├── index.css                         # Tailwind CSS v4 + html.theme-light tokens
+│   └── main.tsx                          # React mount point
+├── index.html                            # HTML entrypoint
+├── package.json                          # Dependencies & scripts (v1.2.0)
+├── tsconfig.json                         # TypeScript config
+└── vite.config.ts                        # Vite bundler config (base: './')
 ```
 
 ---
@@ -413,36 +270,21 @@ When connecting real browsing activity:
 
 | Script | Command | Purpose |
 |---|---|---|
-| `npm run dev` | `vite --port=3000 --host=0.0.0.0` | Starts local development server on port 3000 |
-| `npm run build` | `vite build && node scripts/build-extensions.js` | Compiles app and generates both `chrome-dist/` and `firefox-dist/` |
-| `npm run build:chrome` | `vite build && node scripts/build-extensions.js` | Alias to build `chrome-dist/` and `firefox-dist/` |
-| `npm run build:firefox` | `vite build && node scripts/build-extensions.js` | Alias to build `chrome-dist/` and `firefox-dist/` |
-| `npm run preview` | `vite preview` | Previews the compiled `dist/` web output locally |
-| `npm run lint` | `tsc --noEmit` | Runs TypeScript type checking |
-| `npm run clean` | `rm -rf dist chrome-dist firefox-dist server.js` | Deletes compiled output directories |
+| `npm run dev` | `vite --port=3000 --host=0.0.0.0` | Starts local dev server on port `3000` |
+| `npm run build` | `vite build && node scripts/build-extensions.js` | Compiles production app + `chrome-dist/` & `firefox-dist/` |
+| `npm run build:chrome` | `vite build && node scripts/build-extensions.js` | Alias to build Chrome & Firefox distributions |
+| `npm run build:firefox` | `vite build && node scripts/build-extensions.js` | Alias to build Chrome & Firefox distributions |
+| `npm run preview` | `vite preview` | Previews compiled `dist/` web output locally |
+| `npm run lint` | `tsc --noEmit` | Runs strict TypeScript type checks |
+| `npm run clean` | `rm -rf dist chrome-dist firefox-dist server.js` | Cleans build output folders |
 
 ---
 
 ## ❓ Troubleshooting & FAQ
 
-### 1. `Manifest file is missing or unreadable`
-* Ensure you ran `npm run build` prior to loading the extension.
-* In Chrome, click **"Load unpacked"** and select the **`chrome-dist`** directory (not `dist` or the project root).
-* In Firefox `about:debugging`, select `firefox-dist/manifest.json`.
-
-### 2. Assets (CSS or JS) fail to load (404 error)
-* Browser extensions do not serve files from the root domain `/`. The `vite.config.ts` in this project is pre-configured with `base: './'` so all script and stylesheet references are relative (`./assets/...`).
-* Both `chrome-dist/` and `firefox-dist/` have relative asset references and load immediately.
-* If you customize `vite.config.ts`, ensure `base: './'` remains in place.
-
-### 3. Navigation causes 404 in the extension
-* Traditional browser routing with `BrowserRouter` (HTML5 history) expects server-side fallback rules (e.g. rewriting all requests to `/index.html`).
-* Browser Time uses `HashRouter` (`#/dashboard`, `#/today`, etc.), ensuring instant client-side route transitions in extension popups and standalone extension tabs without requiring server rewrites.
-
-### 4. Temporary add-on disappears when Firefox is closed
-* Firefox automatically unloads temporary add-ons when the browser restarts. This is standard Firefox security behavior for unpacked extensions.
-* To reload it, simply revisit `about:debugging#/runtime/this-firefox` and click **"Load Temporary Add-on..."** again.
-* To keep it permanently installed for personal use, you can package it with `npx web-ext build --source-dir dist/` and sign it through the Mozilla Add-on Developer Hub or install it in Firefox Developer Edition / Nightly with `xpinstall.signatures.required` disabled.
+- **`Manifest file is missing or unreadable`**: Run `npm run build` first, then select `chrome-dist/` in Chrome (`Load unpacked`) or `firefox-dist/manifest.json` in Firefox (`about:debugging`).
+- **Assets fail to load inside the extension**: `vite.config.ts` uses `base: './'` so all JS/CSS assets resolve cleanly inside `chrome-extension://` and `moz-extension://` origins.
+- **Temporary add-on disappears when Firefox restarts**: Standard Firefox security behavior for unpacked add-ons; reload via `about:debugging#/runtime/this-firefox` or package a signed `.xpi`.
 
 ---
 

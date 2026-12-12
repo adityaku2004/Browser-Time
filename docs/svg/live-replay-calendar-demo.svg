@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 430" width="1120" height="430" role="img" aria-label="Live Animated Preview of Website Calendar and 24-Hour Browsing Replay">
+  <defs>
+    <linearGradient id="demoBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D1017"/>
+      <stop offset="100%" stop-color="#151924"/>
+    </linearGradient>
+    <linearGradient id="btnMint" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4EECD3"/>
+      <stop offset="100%" stop-color="#2DD4BF"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1120" height="430" rx="18" fill="url(#demoBg)" stroke="#262D3D" stroke-width="1.5"/>
+
+  <!-- Top Bar -->
+  <text x="28" y="36" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="17" font-weight="800" fill="#FFFFFF">
+    Website Calendar + 24-Hour Browsing Replay (v1.2 Live Preview)
+  </text>
+  <rect x="945" y="16" width="146" height="26" rx="13" fill="#102C28" stroke="#4EECD3" stroke-opacity="0.5"/>
+  <circle cx="961" cy="29" r="4" fill="#4EECD3">
+    <animate attributeName="opacity" values="1;0.25;1" dur="1.2s" repeatCount="indefinite"/>
+  </circle>
+  <text x="972" y="33" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#4EECD3">
+    REPLAYING 10x
+  </text>
+
+  <!-- LEFT PANEL: Website Visit Calendar -->
+  <g transform="translate(28, 56)">
+    <rect width="416" height="346" rx="14" fill="#141822" stroke="#2A3142" stroke-width="1.5"/>
+    <text x="18" y="28" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">
+      December 2026 · Calendar View
+    </text>
+    <text x="18" y="45" font-family="ui-monospace, monospace" font-size="10" fill="#64748B">
+      Mon · Tue · Wed · Thu · Fri · Sat · Sun
+    </text>
+
+    <!-- Calendar Row 1 -->
+    <g transform="translate(18, 60)" font-family="ui-monospace, monospace" font-size="10">
+      <rect x="0" y="0" width="50" height="54" rx="8" fill="#0F141D" stroke="#252D3D"/>
+      <text x="7" y="15" fill="#94A3B8">30</text>
+      <text x="7" y="34" fill="#CBD5E1" font-size="9">4h 10m</text>
+      <rect x="6" y="43" width="38" height="4" rx="2" fill="#10B981"/>
+
+      <rect x="55" y="0" width="50" height="54" rx="8" fill="#0F141D" stroke="#252D3D"/>
+      <text x="62" y="15" fill="#FFFFFF" font-weight="700">1</text>
+      <text x="62" y="34" fill="#CBD5E1" font-size="9">5h 42m</text>
+      <rect x="61" y="43" width="26" height="4" rx="2" fill="#10B981"/>
+      <rect x="88" y="43" width="11" height="4" rx="2" fill="#38BDF8"/>
+
+      <rect x="110" y="0" width="50" height="54" rx="8" fill="#10251F" stroke="#10B981" stroke-opacity="0.4"/>
+      <text x="117" y="15" fill="#FFFFFF" font-weight="700">2</text>
+      <text x="117" y="34" fill="#34D399" font-size="9">6h 55m</text>
+      <rect x="116" y="43" width="30" height="4" rx="2" fill="#10B981"/>
+      <rect x="147" y="43" width="7" height="4" rx="2" fill="#F43F5E"/>
+
+      <rect x="165" y="0" width="50" height="54" rx="8" fill="#0F141D" stroke="#252D3D"/>
+      <text x="172" y="15" fill="#FFFFFF" font-weight="700">3</text>
+      <text x="172" y="34" fill="#CBD5E1" font-size="9">3h 28m</text>
+      <rect x="171" y="43" width="22" height="4" rx="2" fill="#10B981"/>
+      <rect x="194" y="43" width="15" height="4" rx="2" fill="#F59E0B"/>
+
+      <rect x="220" y="0" width="50" height="54" rx="8" fill="#0F141D" stroke="#252D3D"/>
+      <text x="227" y="15" fill="#FFFFFF" font-weight="700">4</text>
+      <text x="227" y="34" fill="#CBD5E1" font-size="9">6h 12m</text>
+      <rect x="226" y="43" width="28" height="4" rx="2" fill="#10B981"/>
+      <rect x="255" y="43" width="9" height="4" rx="2" fill="#38BDF8"/>
+
+      <rect x="275" y="0" width="50" height="54" rx="8" fill="#0C1018" stroke="#1E2534" opacity="0.6"/>
+      <text x="282" y="15" fill="#64748B">5</text>
+      <text x="282" y="34" fill="#475569" font-size="9">0m</text>
+
+      <!-- Selected Day (Dec 6) with glowing animated border -->
+      <rect x="330" y="0" width="50" height="54" rx="8" fill="#122738" stroke="#38BDF8" stroke-width="2">
+        <animate attributeName="stroke-opacity" values="1;0.45;1" dur="1.8s" repeatCount="indefinite"/>
+      </rect>
+      <text x="337" y="15" fill="#4EECD3" font-weight="800">6</text>
+      <text x="337" y="34" fill="#FFFFFF" font-weight="700" font-size="9">6h 42m</text>
+      <rect x="336" y="43" width="24" height="4" rx="2" fill="#10B981"/>
+      <rect x="361" y="43" width="7" height="4" rx="2" fill="#38BDF8"/>
+      <rect x="369" y="43" width="6" height="4" rx="2" fill="#F43F5E"/>
+    </g>
+
+    <!-- Selected Day Summary Card inside left panel -->
+    <g transform="translate(18, 130)">
+      <rect width="380" height="196" rx="12" fill="#0F141D" stroke="#252E40"/>
+      <text x="16" y="26" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">
+        December 6, 2026 — Selected Summary
+      </text>
+
+      <rect x="246" y="12" width="120" height="24" rx="7" fill="url(#btnMint)"/>
+      <text x="306" y="28" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="800" fill="#0C2420">
+        ▶ Replay This Day
+      </text>
+
+      <g transform="translate(16, 48)" font-family="ui-monospace, monospace" font-size="11">
+        <text x="0" y="12" fill="#94A3B8">Total Browsing:</text>
+        <text x="115" y="12" fill="#FFFFFF" font-weight="700">6h 42m</text>
+
+        <text x="195" y="12" fill="#94A3B8">Visits:</text>
+        <text x="255" y="12" fill="#FFFFFF" font-weight="700">38 (14 sites)</text>
+
+        <text x="0" y="38" fill="#10B981">Productive:</text>
+        <text x="115" y="38" fill="#34D399" font-weight="700">4h 18m</text>
+
+        <text x="195" y="38" fill="#38BDF8">Neutral:</text>
+        <text x="255" y="38" fill="#7DD3FC" font-weight="700">47m</text>
+
+        <text x="0" y="64" fill="#F43F5E">Distracting:</text>
+        <text x="115" y="64" fill="#FB7185" font-weight="700">1h 37m</text>
+
+        <text x="195" y="64" fill="#F59E0B">Longest:</text>
+        <text x="255" y="64" fill="#FDE68A" font-weight="700">1h 18m GitHub</text>
+      </g>
+
+      <!-- Legend inside card -->
+      <g transform="translate(16, 136)" font-family="-apple-system, sans-serif" font-size="10.5" fill="#94A3B8">
+        <line x1="0" y1="0" x2="348" y2="0" stroke="#1E2534"/>
+        <circle cx="6" cy="22" r="4" fill="#10B981"/><text x="15" y="26">Productive</text>
+        <circle cx="94" cy="22" r="4" fill="#38BDF8"/><text x="103" y="26">Neutral</text>
+        <circle cx="166" cy="22" r="4" fill="#F43F5E"/><text x="175" y="26">Distracting</text>
+        <circle cx="256" cy="22" r="4" fill="#F59E0B"/><text x="265" y="26">Custom</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- RIGHT PANEL: 24h Browsing Replay Player -->
+  <g transform="translate(464, 56)">
+    <rect width="628" height="346" rx="14" fill="#141822" stroke="#2A3142" stroke-width="1.5"/>
+
+    <text x="20" y="28" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">
+      24-Hour Browsing Replay Scrubber (12:00 AM → 11:59 PM)
+    </text>
+
+    <!-- Hour Ticks -->
+    <g transform="translate(20, 56)" font-family="ui-monospace, monospace" font-size="9.5" fill="#64748B">
+      <text x="0" y="0">12AM</text>
+      <text x="142" y="0">6AM</text>
+      <text x="284" y="0">12PM</text>
+      <text x="426" y="0">6PM</text>
+      <text x="546" y="0">11:59PM</text>
+    </g>
+
+    <!-- Timeline Track -->
+    <g transform="translate(20, 66)">
+      <rect width="588" height="62" rx="10" fill="#0B0F17" stroke="#252E40"/>
+
+      <!-- Session Blocks -->
+      <!-- 08:30 - 10:15 github -->
+      <rect x="208" y="10" width="46" height="42" rx="5" fill="#10B981"/>
+      <!-- 10:15 - 11:00 figma -->
+      <rect x="256" y="10" width="24" height="42" rx="5" fill="#10B981" opacity="0.85"/>
+      <!-- 11:00 - 11:25 idle -->
+      <rect x="282" y="10" width="14" height="42" rx="4" fill="#F59E0B" opacity="0.55"/>
+      <!-- 11:30 - 12:20 youtube -->
+      <rect x="300" y="10" width="26" height="42" rx="5" fill="#F43F5E"/>
+      <!-- 13:30 - 15:30 docs + github -->
+      <rect x="352" y="10" width="54" height="42" rx="5" fill="#10B981"/>
+      <!-- 15:40 - 16:25 mail -->
+      <rect x="410" y="10" width="24" height="42" rx="5" fill="#38BDF8"/>
+      <!-- 19:30 - 21:00 youtube + reddit -->
+      <rect x="492" y="10" width="42" height="42" rx="5" fill="#F43F5E" opacity="0.9"/>
+
+      <!-- Animated Moving Playhead -->
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="208 0; 534 0; 208 0" dur="9s" repeatCount="indefinite"/>
+        <line x1="0" y1="0" x2="0" y2="62" stroke="#FFFFFF" stroke-width="2"/>
+        <circle cx="0" cy="4" r="5" fill="#4EECD3" stroke="#FFFFFF" stroke-width="1.5"/>
+      </g>
+    </g>
+
+    <!-- Transport Controls Bar -->
+    <g transform="translate(20, 142)" font-family="ui-monospace, monospace" font-size="10.5">
+      <rect width="588" height="36" rx="9" fill="#0F141D" stroke="#252E40"/>
+      <rect x="10" y="6" width="66" height="24" rx="6" fill="url(#btnMint)"/>
+      <text x="43" y="22" text-anchor="middle" fill="#0C2420" font-weight="800">⏸ Pause</text>
+
+      <rect x="84" y="6" width="54" height="24" rx="6" fill="#1B2230"/>
+      <text x="111" y="22" text-anchor="middle" fill="#CBD5E1">⏮ Prev</text>
+
+      <rect x="144" y="6" width="54" height="24" rx="6" fill="#1B2230"/>
+      <text x="171" y="22" text-anchor="middle" fill="#CBD5E1">Next ⏭</text>
+
+      <!-- Speed selector -->
+      <text x="355" y="22" fill="#64748B">Speed:</text>
+      <text x="404" y="22" fill="#94A3B8">1x  2x  5x</text>
+      <rect x="478" y="6" width="36" height="24" rx="6" fill="#4EECD3"/>
+      <text x="496" y="22" text-anchor="middle" fill="#0C2420" font-weight="800">10x</text>
+      <text x="524" y="22" fill="#94A3B8">20x 50x</text>
+    </g>
+
+    <!-- Live Replay Telemetry Panel -->
+    <g transform="translate(20, 194)">
+      <rect width="286" height="132" rx="12" fill="#0F141D" stroke="#252E40"/>
+      <text x="14" y="24" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#4EECD3">
+        LIVE ACTIVE SESSION
+      </text>
+      <text x="14" y="50" font-family="-apple-system, sans-serif" font-size="16" font-weight="800" fill="#FFFFFF">
+        github.com · PR Review
+      </text>
+      <text x="14" y="70" font-family="ui-monospace, monospace" font-size="10.5" fill="#94A3B8">
+        Category: Productive · Visit #4
+      </text>
+      <rect x="14" y="84" width="258" height="32" rx="7" fill="#151C28"/>
+      <text x="24" y="104" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#4EECD3">
+        Elapsed: 24m 18s (Live Tick)
+      </text>
+
+      <rect x="302" y="0" width="286" height="132" rx="12" fill="#0F141D" stroke="#252E40"/>
+      <text x="316" y="24" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#38BDF8">
+        CUMULATIVE COUNTERS SO FAR
+      </text>
+      <text x="316" y="50" font-family="ui-monospace, monospace" font-size="12" fill="#FFFFFF" font-weight="700">
+        Active: 3h 48m · 9 Websites · 21 Visits
+      </text>
+      <rect x="316" y="66" width="256" height="10" rx="5" fill="#1E2534"/>
+      <rect x="316" y="66" width="178" height="10" rx="5" fill="#10B981">
+        <animate attributeName="width" values="120;210;120" dur="9s" repeatCount="indefinite"/>
+      </rect>
+      <text x="316" y="102" font-family="ui-monospace, monospace" font-size="10.5" fill="#94A3B8">
+        Productive: 74% · Switches: 14
+      </text>
+    </g>
+  </g>
+</svg>
