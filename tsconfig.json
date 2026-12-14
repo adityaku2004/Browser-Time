@@ -18,6 +18,12 @@
     "paths": {
       "@/*": [
         "./*"
+      ],
+      "@docs/*": [
+        "./docs/*"
+      ],
+      "@site/*": [
+        "./docs-site/src/*"
       ]
     },
     "allowImportingTsExtensions": true,

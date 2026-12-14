@@ -9,7 +9,10 @@
     "build:chrome": "vite build && node scripts/build-extensions.js",
     "build:firefox": "vite build && node scripts/build-extensions.js",
     "preview": "vite preview",
-    "clean": "rm -rf dist chrome-dist firefox-dist server.js",
+    "dev:docs": "vite --config vite.docs.config.ts --port=3000 --host=0.0.0.0",
+    "build:docs": "vite build --config vite.docs.config.ts",
+    "preview:docs": "vite preview --config vite.docs.config.ts",
+    "clean": "rm -rf dist chrome-dist firefox-dist docs-dist server.js",
     "lint": "tsc --noEmit"
   },
   "dependencies": {
