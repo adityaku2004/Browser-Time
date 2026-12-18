@@ -285,6 +285,9 @@ html.theme-light .bg-sky-800\/90 {
   border-color: #38bdf8;
   color: #0c4a6e;
 }
+html.theme-light .bg-sky-600 {
+  color: #ffffff;
+}
 html.theme-light .bg-emerald-300\/25 {
   background-color: #d1fae5;
   border-color: #a7f3d0;
@@ -299,6 +302,21 @@ html.theme-light .bg-emerald-400\/75 {
   background-color: #6ee7b7;
   border-color: #34d399;
   color: #022c22;
+}
+html.theme-light .bg-rose-950\/70 {
+  background-color: #ffe4e6;
+  border-color: #fecdd3;
+  color: #9f1239;
+}
+html.theme-light .bg-rose-800\/60 {
+  background-color: #fecdd3;
+  border-color: #fda4af;
+  color: #881337;
+}
+html.theme-light .bg-rose-600\/70 {
+  background-color: #fb7185;
+  border-color: #f43f5e;
+  color: #ffffff;
 }
 
 /* Ring offsets in light mode */

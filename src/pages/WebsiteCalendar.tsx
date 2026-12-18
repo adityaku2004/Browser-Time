@@ -402,6 +402,9 @@ export const WebsiteCalendar: React.FC = () => {
                 selectedDateKey={selectedDateKey}
                 todayDateKey={todayDateKey}
                 onSelectDate={handleSelectDate}
+                onPrevMonth={handlePrevMonth}
+                onNextMonth={handleNextMonth}
+                onToday={handleToday}
               />
             )}
           </div>

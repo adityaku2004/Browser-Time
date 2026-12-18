@@ -6,7 +6,7 @@ import {
 import { formatDuration } from '../../utils/formatters';
 import { getDaysInMonth, toLocalDateKey } from '../../services/websiteReturnService';
 import { formatDateLong, formatTimeShort } from '../../services/calendarReplayService';
-import { Flame } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Flame } from 'lucide-react';
 
 interface CalendarHeatmapViewProps {
   year: number;
@@ -15,6 +15,9 @@ interface CalendarHeatmapViewProps {
   selectedDateKey: string;
   todayDateKey: string;
   onSelectDate: (dateKey: string) => void;
+  onPrevMonth?: () => void;
+  onNextMonth?: () => void;
+  onToday?: () => void;
 }
 
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -89,9 +92,21 @@ export const CalendarHeatmapView: React.FC<CalendarHeatmapViewProps> = ({
   selectedDateKey,
   todayDateKey,
   onSelectDate,
+  onPrevMonth,
+  onNextMonth,
+  onToday,
 }) => {
   const [metric, setMetric] = useState<CalendarHeatmapMetric>('totalTime');
   const [hoveredKey, setHoveredKey] = useState<string | null>(null);
+
+  const monthTitle = useMemo(
+    () =>
+      new Date(year, month, 1).toLocaleDateString('en-US', {
+        month: 'long',
+        year: 'numeric',
+      }),
+    [year, month]
+  );
 
   const cells = useMemo(() => {
     const totalDays = getDaysInMonth(year, month);
@@ -140,29 +155,67 @@ export const CalendarHeatmapView: React.FC<CalendarHeatmapViewProps> = ({
             <Flame className="w-4 h-4" />
           </div>
           <div>
-            <h3 className="text-base font-bold text-white">Calendar Heatmap</h3>
+            <h3 className="text-base font-bold text-white">
+              Calendar Heatmap — {monthTitle}
+            </h3>
             <p className="text-xs text-slate-400">
               Visualize daily intensity across the month by browsing duration or frequency.
             </p>
           </div>
         </div>
 
-        {/* Metric Selector Pills */}
-        <div className="flex flex-wrap items-center gap-1.5">
-          {METRIC_OPTIONS.map((opt) => (
-            <button
-              key={opt.id}
-              type="button"
-              onClick={() => setMetric(opt.id)}
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer border ${
-                metric === opt.id
-                  ? 'bg-[#4EECD3] text-[#0c2420] border-[#4EECD3]'
-                  : 'bg-slate-950/70 text-slate-300 border-slate-800 hover:border-slate-600'
-              }`}
-            >
-              {opt.label}
-            </button>
-          ))}
+        <div className="flex flex-wrap items-center gap-2">
+          {(onPrevMonth || onNextMonth || onToday) && (
+            <div className="flex items-center gap-1 rounded-xl bg-slate-950/70 border border-slate-800 p-1">
+              {onPrevMonth && (
+                <button
+                  type="button"
+                  onClick={onPrevMonth}
+                  className="p-1 rounded-lg text-slate-300 hover:bg-slate-800 transition-colors cursor-pointer"
+                  aria-label="Previous month"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+              )}
+              {onToday && (
+                <button
+                  type="button"
+                  onClick={onToday}
+                  className="px-2 py-1 text-[11px] font-bold text-[#4EECD3] hover:text-white cursor-pointer"
+                >
+                  Today
+                </button>
+              )}
+              {onNextMonth && (
+                <button
+                  type="button"
+                  onClick={onNextMonth}
+                  className="p-1 rounded-lg text-slate-300 hover:bg-slate-800 transition-colors cursor-pointer"
+                  aria-label="Next month"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              )}
+            </div>
+          )}
+
+          {/* Metric Selector Pills */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            {METRIC_OPTIONS.map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => setMetric(opt.id)}
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer border ${
+                  metric === opt.id
+                    ? 'bg-[#4EECD3] text-[#0c2420] border-[#4EECD3]'
+                    : 'bg-slate-950/70 text-slate-300 border-slate-800 hover:border-slate-600'
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 

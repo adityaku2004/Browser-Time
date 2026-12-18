@@ -146,6 +146,9 @@ export const MonthlyWebsiteHeatmap: React.FC<MonthlyWebsiteHeatmapProps> = ({
 
         {dailyStats.map((day) => {
           const isSelected = selectedDateKey === day.date;
+          const nowDate = new Date();
+          const todayLocalKey = `${nowDate.getFullYear()}-${String(nowDate.getMonth() + 1).padStart(2, '0')}-${String(nowDate.getDate()).padStart(2, '0')}`;
+          const isToday = day.date === todayLocalKey;
           return (
             <button
               key={day.date}
@@ -158,7 +161,13 @@ export const MonthlyWebsiteHeatmap: React.FC<MonthlyWebsiteHeatmapProps> = ({
               )} ${isSelected ? 'ring-2 ring-sky-400 ring-offset-2 ring-offset-slate-950' : ''}`}
             >
               <div className="flex items-center justify-between w-full">
-                <span className="text-[11px] font-mono leading-none">{day.dayNumber}</span>
+                <span
+                  className={`text-[11px] font-mono leading-none ${
+                    isToday ? 'px-1 py-0.5 rounded bg-sky-400 text-slate-950 font-bold' : ''
+                  }`}
+                >
+                  {day.dayNumber}
+                </span>
                 {day.visitCount > 0 && (
                   <span className="text-[9px] font-mono opacity-80 leading-none">
                     {day.visitCount}v

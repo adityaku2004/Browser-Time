@@ -17,6 +17,9 @@ import {
   initialTabs,
   initialTimeline,
   initialSettings,
+  normalizeDailyHistoryToToday,
+  formatLocalDateKey,
+  createEmptyDailyActivity,
 } from '../data/mockData';
 
 declare const chrome: any;
@@ -78,15 +81,17 @@ class TimeTrackingService {
         if (saved) {
           const parsed = JSON.parse(saved);
           if (Array.isArray(parsed.websites)) this.websites = parsed.websites;
+          if (Array.isArray(parsed.visitHistory)) this.visitHistory = parsed.visitHistory;
           if (Array.isArray(parsed.dailyHistory) && parsed.dailyHistory.length > 0) {
-            this.dailyHistory = parsed.dailyHistory;
+            this.dailyHistory = normalizeDailyHistoryToToday(parsed.dailyHistory, this.visitHistory);
+          } else {
+            this.dailyHistory = normalizeDailyHistoryToToday(this.dailyHistory, this.visitHistory);
           }
           if (Array.isArray(parsed.hourlyActivity) && parsed.hourlyActivity.length === 24) {
             this.hourlyActivity = parsed.hourlyActivity;
           }
           if (Array.isArray(parsed.tabs)) this.tabs = parsed.tabs;
           if (Array.isArray(parsed.timeline)) this.timeline = parsed.timeline;
-          if (Array.isArray(parsed.visitHistory)) this.visitHistory = parsed.visitHistory;
           if (parsed.customCategoryTags && typeof parsed.customCategoryTags === 'object') {
             this.customCategoryTags = parsed.customCategoryTags;
           }
@@ -121,6 +126,11 @@ class TimeTrackingService {
           }
           if (Array.isArray(stored.visitHistory) && stored.visitHistory.length > 0) {
             this.visitHistory = stored.visitHistory;
+          }
+          if (Array.isArray(stored.dailyHistory) && stored.dailyHistory.length > 0) {
+            this.dailyHistory = normalizeDailyHistoryToToday(stored.dailyHistory, this.visitHistory);
+          } else {
+            this.dailyHistory = normalizeDailyHistoryToToday(this.dailyHistory, this.visitHistory);
           }
           if (stored.customCategoryTags && typeof stored.customCategoryTags === 'object') {
             this.customCategoryTags = stored.customCategoryTags;
@@ -637,35 +647,40 @@ class TimeTrackingService {
   }
 
   public getDailySummary(dateStr?: string): DailyActivity {
+    const todayKey = formatLocalDateKey(new Date());
     if (this.dailyHistory.length === 0) {
-      const today = new Date().toISOString().split('T')[0];
-      return {
-        date: today,
-        dayLabel: 'Today',
-        totalTime: 0,
-        productiveTime: 0,
-        distractingTime: 0,
-        neutralTime: 0,
-        idleTime: 0,
-        productivityScore: 0,
-        websitesVisited: 0,
-        contextSwitches: 0,
-      };
+      return createEmptyDailyActivity(new Date());
     }
 
     if (!dateStr) {
-      return { ...this.dailyHistory[this.dailyHistory.length - 1] };
+      const todayMatch = this.dailyHistory.find((d) => d.date === todayKey);
+      return todayMatch
+        ? { ...todayMatch }
+        : { ...this.dailyHistory[this.dailyHistory.length - 1] };
     }
 
     const match = this.dailyHistory.find((d) => d.date === dateStr);
-    return match ? { ...match } : { ...this.dailyHistory[this.dailyHistory.length - 1] };
+    if (match) return { ...match };
+
+    const todayMatch = this.dailyHistory.find((d) => d.date === todayKey);
+    return todayMatch
+      ? { ...todayMatch }
+      : { ...this.dailyHistory[this.dailyHistory.length - 1] };
   }
 
   public updateTodayStats(override: Partial<DailyActivity>) {
-    if (this.dailyHistory.length === 0) return;
-    const lastIndex = this.dailyHistory.length - 1;
-    this.dailyHistory[lastIndex] = {
-      ...this.dailyHistory[lastIndex],
+    const todayKey = formatLocalDateKey(new Date());
+    if (
+      this.dailyHistory.length === 0 ||
+      this.dailyHistory[this.dailyHistory.length - 1].date !== todayKey
+    ) {
+      this.dailyHistory = normalizeDailyHistoryToToday(this.dailyHistory, this.visitHistory);
+    }
+
+    const targetIndex = this.dailyHistory.findIndex((d) => d.date === todayKey);
+    const idx = targetIndex >= 0 ? targetIndex : this.dailyHistory.length - 1;
+    this.dailyHistory[idx] = {
+      ...this.dailyHistory[idx],
       ...override,
     };
     this.notifyListeners();
