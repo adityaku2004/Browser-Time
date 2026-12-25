@@ -8,7 +8,7 @@ export const developersDocs: DocPage[] = [
     description:
       'Directory layout, separation between the browser extension and static documentation portal, build targets, and state synchronization.',
     readTime: '4 min read',
-    versionTag: 'v1.2',
+    versionTag: 'v1.3',
     blocks: [
       {
         type: 'heading',
@@ -48,7 +48,7 @@ export const developersDocs: DocPage[] = [
     description:
       'Prerequisites, dependency installation, extension dev server, standalone docs dev server, and TypeScript typechecking.',
     readTime: '3 min read',
-    versionTag: 'v1.2',
+    versionTag: 'v1.3',
     blocks: [
       {
         type: 'heading',
@@ -75,7 +75,7 @@ export const developersDocs: DocPage[] = [
     description:
       'Compile Chrome and Firefox extension packages via scripts/build-extensions.js and build/deploy docs-dist/ to GitHub Pages.',
     readTime: '4 min read',
-    versionTag: 'v1.2',
+    versionTag: 'v1.3',
     blocks: [
       {
         type: 'heading',
@@ -124,7 +124,7 @@ export const developersDocs: DocPage[] = [
     description:
       'Coding conventions, privacy guardrails, verification checklist, and adding real screenshots to the documentation portal.',
     readTime: '3 min read',
-    versionTag: 'v1.2',
+    versionTag: 'v1.3',
     blocks: [
       {
         type: 'heading',

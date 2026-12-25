@@ -8,7 +8,7 @@ export const featuresDocs: DocPage[] = [
     description:
       'Technical deep dive into the event-driven MV3 background worker, active-tab guards, idle state detection, and live storage synchronization.',
     readTime: '4 min read',
-    versionTag: 'v1.2',
+    versionTag: 'v1.3',
     blocks: [
       {
         type: 'heading',
@@ -44,7 +44,7 @@ export const featuresDocs: DocPage[] = [
     description:
       'How FocusTrack aggregates WebsiteActivity, DailyActivity, HourlyActivity, and WebsiteVisit records for daily, weekly, and monthly views.',
     readTime: '4 min read',
-    versionTag: 'v1.2',
+    versionTag: 'v1.3',
     blocks: [
       {
         type: 'heading',
@@ -82,7 +82,7 @@ export const featuresDocs: DocPage[] = [
     description:
       'Transparent breakdown of how FocusTrack computes your 0–100 Productivity Score, Weekly Trends curve, and weighted ScoreFactors.',
     readTime: '3 min read',
-    versionTag: 'v1.2',
+    versionTag: 'v1.3',
     blocks: [
       {
         type: 'heading',
@@ -114,7 +114,7 @@ export const featuresDocs: DocPage[] = [
     description:
       'Overview of Return Frequency intervals, Website Visit Calendar aggregation, Monthly Patterns, Day Comparison, and 24-hour Browsing Replay.',
     readTime: '4 min read',
-    versionTag: 'v1.2',
+    versionTag: 'v1.3',
     blocks: [
       {
         type: 'heading',

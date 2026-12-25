@@ -8,7 +8,7 @@ export const supportDocs: DocPage[] = [
     description:
       'Answers to common questions about FocusTrack tab tracking, offline support, storage, browser compatibility, data reset, and bug reporting.',
     readTime: '4 min read',
-    versionTag: 'v1.2',
+    versionTag: 'v1.3',
     blocks: [
       {
         type: 'heading',
@@ -80,7 +80,7 @@ export const supportDocs: DocPage[] = [
     description:
       'Diagnose and resolve tracking pauses, stale statistics, popup behavior, window-close issues, and Firefox or Chrome extension reload problems.',
     readTime: '5 min read',
-    versionTag: 'v1.2',
+    versionTag: 'v1.3',
     blocks: [
       {
         type: 'heading',
@@ -124,7 +124,7 @@ export const supportDocs: DocPage[] = [
       },
       {
         type: 'paragraph',
-        text: 'This is expected behavior in v1.2: manifest.json intentionally leaves action.default_popup unset so clicking the toolbar icon invokes action.onClicked in background.js and opens the full-screen analytics dashboard in a new browser tab. You can still inspect the compact 360px × 520px layout anytime by clicking "Extension Popup" in the dashboard sidebar.',
+        text: 'This is expected behavior in v1.3: manifest.json intentionally leaves action.default_popup unset so clicking the toolbar icon invokes action.onClicked in background.js and opens the full-screen analytics dashboard in a new browser tab. You can still inspect the compact 360px × 520px layout anytime by clicking "Extension Popup" in the dashboard sidebar.',
       },
       {
         type: 'heading',
@@ -163,7 +163,7 @@ export const supportDocs: DocPage[] = [
     description:
       'How to report bugs, submit feature requests, inspect extension logs, and reach project maintainers.',
     readTime: '2 min read',
-    versionTag: 'v1.2',
+    versionTag: 'v1.3',
     blocks: [
       {
         type: 'heading',

@@ -11,7 +11,7 @@ export const SITE_CONFIG = {
   brandName: 'FocusTrack',
   packageName: 'Browser Time - Productivity & Time Tracking',
   extensionId: 'browsertime@productivity.extension',
-  version: 'v1.2',
+  version: 'v1.3',
   supportedBrowsers: ['Chrome 109+', 'Firefox 109.0+', 'Edge / Brave / Arc'],
   githubRepoUrl: 'https://github.com/<username>/<repository-name>',
   githubIssuesUrl: 'https://github.com/<username>/<repository-name>/issues',

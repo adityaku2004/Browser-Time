@@ -6,9 +6,9 @@ export const gettingStartedDocs: DocPage[] = [
     section: 'Getting Started',
     title: 'Introduction to FocusTrack',
     description:
-      'Overview of FocusTrack (packaged as Browser Time v1.2): automatic tab tracking, local-first privacy, productivity analytics, and chronological browsing replay.',
+      'Overview of FocusTrack (packaged as Browser Time v1.3): automatic tab tracking, local-first privacy, productivity analytics, and chronological browsing replay.',
     readTime: '3 min read',
-    versionTag: 'v1.2',
+    versionTag: 'v1.3',
     blocks: [
       {
         type: 'heading',
@@ -18,7 +18,7 @@ export const gettingStartedDocs: DocPage[] = [
       },
       {
         type: 'paragraph',
-        text: 'FocusTrack is a local-first browser time-tracking and productivity analytics extension packaged in this repository as Browser Time (extension ID browsertime@productivity.extension, version 1.2). It monitors active browser tabs across Chrome, Chromium-based browsers, and Mozilla Firefox to help you measure focused work, categorize domains, and inspect daily browsing behavior.',
+        text: 'FocusTrack is a local-first browser time-tracking and productivity analytics extension packaged in this repository as Browser Time (extension ID browsertime@productivity.extension, version 1.3). It monitors active browser tabs across Chrome, Chromium-based browsers, and Mozilla Firefox to help you measure focused work, categorize domains, and inspect daily browsing behavior.',
       },
       {
         type: 'callout',
@@ -73,7 +73,7 @@ export const gettingStartedDocs: DocPage[] = [
     description:
       'Step-by-step instructions to compile and install FocusTrack as an unpacked Manifest V3 extension in Google Chrome, Chromium browsers, and Mozilla Firefox.',
     readTime: '4 min read',
-    versionTag: 'v1.2',
+    versionTag: 'v1.3',
     blocks: [
       {
         type: 'heading',
@@ -128,7 +128,7 @@ export const gettingStartedDocs: DocPage[] = [
           },
           {
             title: 'Pin and Launch',
-            detail: 'Verify version 1.2 is listed, pin the extension icon to your toolbar, and click it to open index.html#/dashboard in a full new tab.',
+            detail: 'Verify version 1.3 is listed, pin the extension icon to your toolbar, and click it to open index.html#/dashboard in a full new tab.',
           },
         ],
       },
@@ -171,7 +171,7 @@ export const gettingStartedDocs: DocPage[] = [
     description:
       'Learn how to open the analytics dashboard, verify active tab tracking, classify your first domains, and configure idle timeouts.',
     readTime: '4 min read',
-    versionTag: 'v1.2',
+    versionTag: 'v1.3',
     blocks: [
       {
         type: 'heading',

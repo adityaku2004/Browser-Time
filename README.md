@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="./docs/svg/hero-banner.svg" alt="Browser Time v1.2 — Live Productivity & Time Tracking Banner" width="100%" />
+  <img src="./docs/svg/hero-banner.svg" alt="Browser Time v1.3 — Live Productivity & Time Tracking Banner" width="100%" />
 </p>
 
-<h1 align="center">Browser Time — Productivity &amp; Time Tracking Extension (v1.2)</h1>
+<h1 align="center">Browser Time — Productivity &amp; Time Tracking Extension (v1.3)</h1>
 
 <p align="center">
   <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-19.0-61dafb?logo=react&logoColor=black" alt="React 19" /></a>
@@ -10,7 +10,7 @@
   <a href="https://tailwindcss.com/"><img src="https://img.shields.io/badge/Tailwind_CSS-v4-38bdf8?logo=tailwindcss&logoColor=white" alt="Tailwind CSS v4" /></a>
   <a href="https://vite.dev/"><img src="https://img.shields.io/badge/Vite-6.2-646cff?logo=vite&logoColor=white" alt="Vite 6.2" /></a>
   <a href="https://developer.chrome.com/docs/extensions/"><img src="https://img.shields.io/badge/Extension-Chrome_&_Firefox_MV3-10b981?logo=googlechrome&logoColor=white" alt="Chrome and Firefox MV3" /></a>
-  <img src="https://img.shields.io/badge/Version-1.2-4EECD3" alt="Version 1.2" />
+  <img src="https://img.shields.io/badge/Version-1.3-4EECD3" alt="Version 1.3" />
   <img src="https://img.shields.io/badge/Privacy-100%25_Local_Storage-10b981" alt="100% Local Storage" />
 </p>
 
@@ -22,7 +22,7 @@
 
 - [Live Architecture & How It Works](#-live-architecture--how-it-works)
 - [Live Calendar & Browsing Replay Preview](#-live-calendar--browsing-replay-preview)
-- [Core Features (v1.2)](#-core-features-v12)
+- [Core Features (v1.3)](#-core-features-v13)
 - [Privacy, Accuracy & Firefox AMO Compliance](#-privacy-accuracy--firefox-amo-compliance)
 - [Prerequisites](#-prerequisites)
 - [Quick Start (Local Web Dev)](#-quick-start-local-web-dev)
@@ -65,7 +65,7 @@ Select any day in the **Website Calendar** and click **Replay This Day** to laun
 
 ---
 
-## 🚀 Core Features (v1.2)
+## 🚀 Core Features (v1.3)
 
 ### 1. Command Dashboard & Weekly Trends (`#/dashboard`)
 - **Live KPI Cards & Productivity Gauge**: Real-time Active Time, Productive Focus %, Distraction %, and circular Productivity Score (`0–100`) with factor breakdown.
@@ -91,7 +91,7 @@ Select any day in the **Website Calendar** and click **Replay This Day** to laun
 
 ### 5. Theme Support, Tabs, History & Settings
 - **Dark & Light Modes**: Instant Sun/Moon theme switcher synchronized across sidebar, header, charts, heatmaps, and persisted settings (`html.theme-light`).
-- **Today (`#/today`), Websites (`#/websites`), Tabs (`#/tabs`), Productivity (`#/productivity`), History (`#/history`), & Settings (`#/settings`)**: Complete domain classification rules, excluded domain management, JSON export/import backup (`v1.2`), and Extension Popup `360px × 520px` live preview modal.
+- **Today (`#/today`), Websites (`#/websites`), Tabs (`#/tabs`), Productivity (`#/productivity`), History (`#/history`), & Settings (`#/settings`)**: Complete domain classification rules, excluded domain management, JSON export/import backup (`v1.3`), and Extension Popup `360px × 520px` live preview modal.
 
 ---
 
@@ -144,14 +144,14 @@ This runs Vite (`base: './'`) and `scripts/build-extensions.js`, generating:
 │   ├── icons/                   # Extension icons (16px, 48px, 128px PNGs + SVG)
 │   ├── background.js            # Background service worker
 │   ├── index.html               # Analytics dashboard & popup entrypoint
-│   └── manifest.json            # Chrome MV3 manifest (v1.2)
+│   └── manifest.json            # Chrome MV3 manifest (v1.3)
 │
 └── firefox-dist/                # Load unpacked into about:debugging
     ├── assets/                  # Bundled JS and CSS chunks
     ├── icons/                   # Extension icons
     ├── background.js            # Background script
     ├── index.html               # Analytics dashboard & popup entrypoint
-    └── manifest.json            # Firefox MV3 manifest (v1.2 + Gecko settings)
+    └── manifest.json            # Firefox MV3 manifest (v1.3 + Gecko settings)
 ```
 
 ---
@@ -161,7 +161,7 @@ This runs Vite (`base: './'`) and `scripts/build-extensions.js`, generating:
 1. Open `chrome://extensions` (or `edge://extensions` / `brave://extensions`).
 2. Toggle **Developer mode** to **ON**.
 3. Click **Load unpacked** and select the **`chrome-dist/`** folder.
-4. Verify **Browser Time — Productivity & Time Tracking** appears at version **`1.2`**.
+4. Verify **Browser Time — Productivity & Time Tracking** appears at version **`1.3`**.
 5. Click the extension toolbar icon to open the full analytics dashboard in a new tab (`chrome-extension://<ID>/index.html#/dashboard`), or right-click the icon and select **"Open Browser Time Dashboard"**.
 
 ---
@@ -196,10 +196,10 @@ npx addons-linter firefox-dist/
 ```bash
 # Option 1: Using web-ext
 npx web-ext build --source-dir firefox-dist/ --artifacts-dir web-ext-artifacts/ --overwrite-dest
-cp web-ext-artifacts/browser_time-1.2.zip web-ext-artifacts/browser-time-1.2.xpi
+cp web-ext-artifacts/browser_time-1.3.zip web-ext-artifacts/browser-time-1.3.xpi
 
 # Option 2: Standard zip from inside firefox-dist/
-cd firefox-dist && zip -r ../browser-time-1.2.xpi . && cd ..
+cd firefox-dist && zip -r ../browser-time-1.3.xpi . && cd ..
 ```
 
 Upload the resulting archive to [addons.mozilla.org/developers](https://addons.mozilla.org/developers/) or sign via `npx web-ext sign`.
@@ -217,8 +217,8 @@ Upload the resulting archive to [addons.mozilla.org/developers](https://addons.m
 ├── public/
 │   ├── background.js                     # Chrome/Firefox MV3 background tracker
 │   ├── icons/                            # Extension icon assets (16, 48, 128px PNG + SVG)
-│   ├── manifest.json                     # Chrome MV3 manifest template (v1.2)
-│   └── manifest.firefox.json             # Firefox MV3 manifest template (v1.2)
+│   ├── manifest.json                     # Chrome MV3 manifest template (v1.3)
+│   └── manifest.firefox.json             # Firefox MV3 manifest template (v1.3)
 ├── scripts/
 │   ├── build-extensions.js               # Generates chrome-dist/ and firefox-dist/
 │   └── generate-icons.js                 # Generates PNG icon sizes
@@ -259,7 +259,7 @@ Upload the resulting archive to [addons.mozilla.org/developers](https://addons.m
 │   ├── index.css                         # Tailwind CSS v4 + html.theme-light tokens
 │   └── main.tsx                          # React mount point
 ├── index.html                            # HTML entrypoint
-├── package.json                          # Dependencies & scripts (v1.2.0)
+├── package.json                          # Dependencies & scripts (v1.3.0)
 ├── tsconfig.json                         # TypeScript config
 └── vite.config.ts                        # Vite bundler config (base: './')
 ```

@@ -8,7 +8,7 @@ export const privacyDocs: DocPage[] = [
     description:
       'Verified technical breakdown of how FocusTrack accesses browser events, stores browsing telemetry locally, and avoids external data transmission.',
     readTime: '4 min read',
-    versionTag: 'v1.2',
+    versionTag: 'v1.3',
     blocks: [
       {
         type: 'heading',
@@ -73,7 +73,7 @@ export const privacyDocs: DocPage[] = [
     description:
       'Audit of every permission declared in manifest.json and manifest.firefox.json and why each API is required.',
     readTime: '3 min read',
-    versionTag: 'v1.2',
+    versionTag: 'v1.3',
     blocks: [
       {
         type: 'heading',
@@ -116,7 +116,7 @@ export const privacyDocs: DocPage[] = [
     description:
       'How telemetry payloads are structured, bounded, and synchronized between background.js and the React analytics UI.',
     readTime: '3 min read',
-    versionTag: 'v1.2',
+    versionTag: 'v1.3',
     blocks: [
       {
         type: 'heading',
@@ -157,7 +157,7 @@ export const privacyDocs: DocPage[] = [
     description:
       'How to export JSON backups, exclude private domains, and permanently delete tracked statistics.',
     readTime: '3 min read',
-    versionTag: 'v1.2',
+    versionTag: 'v1.3',
     blocks: [
       {
         type: 'heading',
@@ -167,7 +167,7 @@ export const privacyDocs: DocPage[] = [
       },
       {
         type: 'paragraph',
-        text: 'In Settings → Data Management, click Export JSON to download a local snapshot named browser-time-backup-YYYY-MM-DD.json containing exportDate, version ("1.2"), settings, websites, and daily history.',
+        text: 'In Settings → Data Management, click Export JSON to download a local snapshot named browser-time-backup-YYYY-MM-DD.json containing exportDate, version ("1.3"), settings, websites, and daily history.',
       },
       {
         type: 'callout',

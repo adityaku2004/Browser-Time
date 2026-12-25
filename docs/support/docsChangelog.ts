@@ -6,9 +6,9 @@ export const changelogDocs: DocPage[] = [
     section: 'Project',
     title: 'Release Changelog',
     description:
-      'Summary of implemented versions observed across package.json, Manifest V3 manifests, and extension feature modules up to v1.2.',
+      'Summary of implemented versions observed across package.json, Manifest V3 manifests, and extension feature modules up to v1.3.',
     readTime: '3 min read',
-    versionTag: 'v1.2',
+    versionTag: 'v1.3',
     blocks: [
       {
         type: 'callout',
@@ -18,9 +18,22 @@ export const changelogDocs: DocPage[] = [
       },
       {
         type: 'heading',
+        id: 'v1-3',
+        level: 2,
+        text: 'Version 1.3 (Current)',
+      },
+      {
+        type: 'list',
+        items: [
+          'Version Bump: Updated package.json (1.3.0), public/manifest.json (1.3), public/manifest.firefox.json (1.3), Settings JSON export metadata, README, and documentation portal metadata.',
+          'Heatmap & Date Rollover Fixes: Normalized persisted dailyHistory forward to the current local date so heatmaps never stay stuck on stale months, backfilled empty days from visitHistory, added a Month Calendar view with month navigation and visible day numbers to ActivityHeatmap, added month controls to CalendarHeatmapView, highlighted today in MonthlyWebsiteHeatmap, and improved Light Mode heatmap contrast.',
+        ],
+      },
+      {
+        type: 'heading',
         id: 'v1-2',
         level: 2,
-        text: 'Version 1.2 (Current)',
+        text: 'Version 1.2',
       },
       {
         type: 'list',

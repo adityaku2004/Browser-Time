@@ -8,7 +8,7 @@ export const userGuideDocs: DocPage[] = [
     description:
       'Tour of the FocusTrack Command Dashboard: Focus Control Bar, Executive KPI cards, 6am–6pm timeline, Weekly Trends Recharts line chart, and Deep Telemetry.',
     readTime: '5 min read',
-    versionTag: 'v1.2',
+    versionTag: 'v1.3',
     blocks: [
       {
         type: 'heading',
@@ -66,7 +66,7 @@ export const userGuideDocs: DocPage[] = [
     description:
       'How background.js detects active tabs, ignores background tabs, respects OS idle states, and stops timers immediately when windows close.',
     readTime: '4 min read',
-    versionTag: 'v1.2',
+    versionTag: 'v1.3',
     blocks: [
       {
         type: 'heading',
@@ -115,7 +115,7 @@ export const userGuideDocs: DocPage[] = [
     description:
       'Explore Websites (#/websites), Live Tabs (#/tabs), and Website Return Analysis (#/return-analysis) with 5-minute session merging and 24-hour timelines.',
     readTime: '5 min read',
-    versionTag: 'v1.2',
+    versionTag: 'v1.3',
     blocks: [
       {
         type: 'heading',
@@ -163,7 +163,7 @@ export const userGuideDocs: DocPage[] = [
     description:
       'Manage Productive, Neutral, and Distracting categories, custom domain tags, daily streak calculation, and distraction alerts.',
     readTime: '4 min read',
-    versionTag: 'v1.2',
+    versionTag: 'v1.3',
     blocks: [
       {
         type: 'heading',
@@ -213,7 +213,7 @@ export const userGuideDocs: DocPage[] = [
     description:
       'Use the 12-week Dashboard heatmap, Website Visit Calendar (Month/Week/Day views), Day Comparison, and 24-hour Browsing Replay.',
     readTime: '5 min read',
-    versionTag: 'v1.2',
+    versionTag: 'v1.3',
     blocks: [
       {
         type: 'heading',
@@ -277,7 +277,7 @@ export const userGuideDocs: DocPage[] = [
     description:
       'Review multi-day telemetry in History (#/history), filter Today activity (#/today), and export portable JSON usage backups.',
     readTime: '3 min read',
-    versionTag: 'v1.2',
+    versionTag: 'v1.3',
     blocks: [
       {
         type: 'heading',
@@ -308,7 +308,7 @@ export const userGuideDocs: DocPage[] = [
     description:
       'Reference for every option in Settings (#/settings): Tracking Engine, Website Categories, Appearance, Data & Backup, and Privacy Blacklist.',
     readTime: '4 min read',
-    versionTag: 'v1.2',
+    versionTag: 'v1.3',
     blocks: [
       {
         type: 'heading',
